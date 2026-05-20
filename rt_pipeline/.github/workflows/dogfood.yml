@@ -1,0 +1,58 @@
+name: Dogfood Pipeline 
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - "dogfood"
+
+env:
+  duplo_host: https://shastacloud.duplocloud.net
+  duplo_token: "${{ secrets.DUPLO_TOKEN }}"
+  #duplo_token: AQAAANCMnd8BFdERjHoAwE_Cl-sBAAAAK7SSsfqioUieTTzoMifNJQAAAAACAAAAAAAQZgAAAAEAACAAAABUrJu-NlCYZYcI_9jLE0ypCqhxEqKTsBy77bSWcQ3B4gAAAAAOgAAAAAIAACAAAABxaYrh_B3pod08Km084YM6B8IZB93JKvP-bJrFemyW5bAAAADOhNZUAOmbyTwcwu3ZT5olfeAJWLktCQI8VXE7HyBxZ6nzppJONIirC1mjEZbFQWFhr7J84NR9ayfrRZ4attwJFS2-HyjoNOgE8wbJCS7IxO9-UWdNvN31OGps0RRp2ka3C4iul_yRyHO_829cH8fpLt0vI1ggtX-FMz1A8cEZJWKI19qpSgZfJDdgiBBqmx9rl4koj0pVlRLk8nrvXnzTd0LbuS9Y-e-tZT1MnMFsZkAAAAAxN3swoxMiu2GsSF7etDtEY6PslNanUfREdKAzwL9FmfuX1wWTkEGg9HV6mm6JnmR3gD5yCJSfWLJ7i7JC_I5S
+  IMAGE_NAME: telemetry-pipeline-service
+  TENANT_NAME: dev01-shasta
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    environment: dev
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v1
+    - name: Get AWS credentials
+      uses: duplocloud/ghactions-aws-jit@master
+      with:
+        tenant: default
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v1
+
+    - name: Docker Build and Push
+      uses: docker/build-push-action@v2
+      with:
+        context: .
+        push: true
+        file: ./Dockerfile
+        build-args: |
+          BASE_IMAGE=314033805673.dkr.ecr.ap-south-1.amazonaws.com/python:3.8
+        tags: |
+          ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+    outputs:
+      image: "${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+  deploy:
+    needs:
+    - build
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: Deploy to DuploCloud
+      uses: duplocloud/ghactions-service-update@master
+      with:
+        tenant: "${{ env.TENANT_NAME }}"
+        services: |-
+          [
+            { "Name": "telemetry-pipeline-service", "Image": "${{ needs.build.outputs.image }}" }
+          ]

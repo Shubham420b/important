@@ -1,0 +1,11 @@
+# 1. wired client_join
+{"type":"client_join","reporter_shard_id":0,"infra_group_id":500,"client":"02-00-00-00-00-10","infra_group_infra":"020000000001","connection_type":"wired","port_params":{"port_name":"Ethernet1","vlan_id":1},"aaa_data":null,"cloud-header":{"shasta-infra":1001,"shasta-infra-category":2,"shasta-org":100,"shasta-site-venue":500,"shasta-venue":500},"sequence_number":1,"timestamp":1700000000000000}
+
+# 2. wired client_leave
+{"type":"client_leave","reporter_shard_id":0,"infra_group_id":500,"client":"02-00-00-00-00-10","infra_group_infra":"020000000001","connection_type":"wired","port_params":{"port_name":"Ethernet1"},"aaa_data":null,"cloud-header":{"shasta-infra":1001,"shasta-infra-category":2,"shasta-org":100,"shasta-site-venue":500,"shasta-venue":500},"sequence_number":2,"timestamp":1700000005000000}
+
+# 3. wireless client_join
+{"type":"client_join","reporter_shard_id":0,"infra_group_id":501,"client":"02-00-00-00-00-10","infra_group_infra":"020000000002","connection_type":"wireless","port_params":{"ssid":"Demo_Auto","band":"5G","channel":36,"channel_width":20,"rssi":-50,"network_id":"1000"},"aaa_data":{"aaa_port":1812,"aaa_radius_attributes":[{"attr":1,"desc":"","val":"demo"},{"attr":18,"desc":"","val":"Request processed"}],"aaa_replymsg":"Request processed","aaa_rtt":20,"aaa_server":"10.0.0.1","aaa_username":"demo"},"cloud-header":{"shasta-infra":1002,"shasta-infra-category":1,"shasta-org":100,"shasta-site-venue":501,"shasta-venue":501},"sequence_number":1,"ipaddress":"10.0.0.50","timestamp":1700000000000000}
+
+# 4. wireless client_leave
+{"type":"client_leave","reporter_shard_id":0,"infra_group_id":501,"client":"02-00-00-00-00-10","infra_group_infra":"020000000002","connection_type":"wireless","port_params":{"band":"5G"},"aaa_data":{"aaa_port":1812,"aaa_radius_attributes":[{"attr":1,"type":1,"val":"64656d6f"},{"attr":18,"type":1,"val":"526571756573742070726f636573736564"}],"aaa_replymsg":"Request processed","aaa_rtt":20,"aaa_server":"10.0.0.1","aaa_username":"demo"},"cloud-header":{"shasta-infra":1002,"shasta-infra-category":1,"shasta-org":100,"shasta-site-venue":501,"shasta-venue":501},"sequence_number":2,"timestamp":1700000005000000}

@@ -1,0 +1,14 @@
+__pycache__/
+.vscode/
+migrations/
+*.env
+dump/
+generated/
+node_modules
+dist/
+package-lock.json
+tsconfig.tsbuildinfo
+newrelic_agent.log
+public/chats.html
+test.log    
+.DS_Store

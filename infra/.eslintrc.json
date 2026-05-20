@@ -1,0 +1,12 @@
+{
+  "extends": "@loopback/eslint-config",
+  "rules": {
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.property.name='execute'][arguments.length=1] > TemplateLiteral[expressions.length>0]",
+        "message": "Raw template-literal SQL in .execute(...) is forbidden. Use parameterized queries: execute(`SELECT ... WHERE x = $1`, [value]). If the interpolation is a $N placeholder generator (e.g. arr.map((_, i) => `$${i+1}`).join(',')) or a sanitized value via Util.sanitizeNumber / Util.sanitizeNumericArray / Util.escapeSqlString / Util.escapeSqlLike, pass the values as the second argument to execute() so this rule does not fire. Only suppress with // eslint-disable-next-line no-restricted-syntax and a justification comment."
+      }
+    ]
+  }
+}

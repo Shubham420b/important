@@ -1,0 +1,516 @@
+3.3.23
+{
+  "upstream": {
+    "Ethernet12": [
+      {
+        "mac": "14:44:8F:1F:BF:8E",
+        "port": "Ethernet12",
+        "capability": [
+          "Bridge",
+          "WLAN Access Point",
+          "Router",
+          "Station Only"
+        ],
+        "description": "AP - Name: Dandy 2nd floor, Model: EAP-102, Venue: Cam",
+        "management-ips": [
+          "192.168.1.17",
+          "fe80::9c18:26ff:fedd:5ec8"
+        ],
+        "lldp-remote-port-info": {
+          "lldp-remote-ttl": 120,
+          "lldp-remote-port-id": "14:44:8F:1F:BF:8E",
+          "lldp-remote-sys-capab": [
+            "Bridge",
+            "WLAN Access Point",
+            "Router",
+            "Station Only"
+          ],
+          "lldp-remote-sys-descr": "AP - Name: Dandy 2nd floor, Model: EAP-102, Venue: Cam",
+          "lldp-remote-port-descr": "eth0",
+          "lldp-remote-port-id-type": "MAC Address",
+          "lldp-remote-port-max-mtu": 0,
+          "lldp-remote-port-vlan-id": 4090,
+          "lldp-remote-enabled-capab": [
+            "Bridge",
+            "Router"
+          ],
+          "lldp-remote-port-lag-info": {
+            "lldp-remote-port-lag-enabled": false,
+            "lldp-remote-port-lag-port-id": 0,
+            "lldp-remote-port-lag-support": true
+          },
+          "lldp-remote-port-mgmt-address": "192.168.1.17",
+          "lldp-remote-port-mac-phy-status": {
+            "lldp-remote-port-mau-type": 30,
+            "lldp-remote-port-aneg-suport": true,
+            "lldp-remote-port-aneg-enabled": true,
+            "lldp-remote-port-aneg-advertised-cap": "ECC1"
+          },
+          "lldp-remote-port-mgmt-address-ipv6": "fe80::9c18:26ff:fedd:5ec8"
+        }
+      }
+    ],
+    "Ethernet14": [
+      {
+        "mac": "14:44:8F:D5:81:29",
+        "port": "Ethernet14",
+        "capability": [
+          "Bridge",
+          "WLAN Access Point",
+          "Router",
+          "Station Only"
+        ],
+        "description": "AP - Name: Dandy Main Floor, Model: EAP-102, Venue: Ca",
+        "management-ips": [
+          "192.168.1.227",
+          "fe80::347f:b2ff:fef3:4730"
+        ],
+        "lldp-remote-port-info": {
+          "lldp-remote-ttl": 120,
+          "lldp-remote-port-id": "14:44:8F:D5:81:29",
+          "lldp-remote-sys-capab": [
+            "Bridge",
+            "WLAN Access Point",
+            "Router",
+            "Station Only"
+          ],
+          "lldp-remote-sys-descr": "AP - Name: Dandy Main Floor, Model: EAP-102, Venue: Ca",
+          "lldp-remote-port-descr": "eth0",
+          "lldp-remote-port-id-type": "MAC Address",
+          "lldp-remote-port-max-mtu": 0,
+          "lldp-remote-port-vlan-id": 4090,
+          "lldp-remote-enabled-capab": [
+            "Bridge",
+            "Router"
+          ],
+          "lldp-remote-port-lag-info": {
+            "lldp-remote-port-lag-enabled": false,
+            "lldp-remote-port-lag-port-id": 0,
+            "lldp-remote-port-lag-support": true
+          },
+          "lldp-remote-port-mgmt-address": "192.168.1.227",
+          "lldp-remote-port-mac-phy-status": {
+            "lldp-remote-port-mau-type": 30,
+            "lldp-remote-port-aneg-suport": true,
+            "lldp-remote-port-aneg-enabled": true,
+            "lldp-remote-port-aneg-advertised-cap": "ECC1"
+          },
+          "lldp-remote-port-mgmt-address-ipv6": "fe80::347f:b2ff:fef3:4730"
+        }
+      }
+    ],
+    "Ethernet20": [
+      {
+        "mac": "CC:CF:83:CA:4B:68",
+        "port": "Ethernet20",
+        "capability": [
+          "Bridge",
+          "WLAN Access Point",
+          "Router",
+          "Station Only"
+        ],
+        "description": "AP - Name: Spoonery Outdoor AP, Model: WF-660a, Venue:",
+        "management-ips": [
+          "192.168.1.11",
+          "fe80::5c5c:31ff:fef5:5581"
+        ],
+        "lldp-remote-port-info": {
+          "lldp-remote-ttl": 120,
+          "lldp-remote-port-id": "CC:CF:83:CA:4B:68",
+          "lldp-remote-sys-capab": [
+            "Bridge",
+            "WLAN Access Point",
+            "Router",
+            "Station Only"
+          ],
+          "lldp-remote-sys-descr": "AP - Name: Spoonery Outdoor AP, Model: WF-660a, Venue:",
+          "lldp-remote-port-descr": "eth0",
+          "lldp-remote-port-id-type": "MAC Address",
+          "lldp-remote-port-max-mtu": 0,
+          "lldp-remote-port-vlan-id": 4090,
+          "lldp-remote-enabled-capab": [
+            "Bridge",
+            "Router"
+          ],
+          "lldp-remote-port-lag-info": {
+            "lldp-remote-port-lag-enabled": false,
+            "lldp-remote-port-lag-port-id": 0,
+            "lldp-remote-port-lag-support": true
+          },
+          "lldp-remote-port-mgmt-address": "192.168.1.11",
+          "lldp-remote-port-mac-phy-status": {
+            "lldp-remote-port-mau-type": 30,
+            "lldp-remote-port-aneg-suport": true,
+            "lldp-remote-port-aneg-enabled": true,
+            "lldp-remote-port-aneg-advertised-cap": "ECC1"
+          },
+          "lldp-remote-port-mgmt-address-ipv6": "fe80::5c5c:31ff:fef5:5581"
+        }
+      }
+    ],
+    "Ethernet22": [
+      {
+        "mac": "14:44:8F:1F:BE:2A",
+        "port": "Ethernet22",
+        "capability": [
+          "Bridge",
+          "WLAN Access Point",
+          "Router",
+          "Station Only"
+        ],
+        "description": "AP - Name: Dandy Back Porch, Model: EAP-102, Venue: St",
+        "management-ips": [
+          "192.168.1.58",
+          "fe80::3c14:d8ff:fe1f:8720"
+        ],
+        "lldp-remote-port-info": {
+          "lldp-remote-ttl": 120,
+          "lldp-remote-port-id": "14:44:8F:1F:BE:2A",
+          "lldp-remote-sys-capab": [
+            "Bridge",
+            "WLAN Access Point",
+            "Router",
+            "Station Only"
+          ],
+          "lldp-remote-sys-descr": "AP - Name: Dandy Back Porch, Model: EAP-102, Venue: St",
+          "lldp-remote-port-descr": "eth0",
+          "lldp-remote-port-id-type": "MAC Address",
+          "lldp-remote-port-max-mtu": 0,
+          "lldp-remote-port-vlan-id": 4090,
+          "lldp-remote-enabled-capab": [
+            "Bridge",
+            "Router"
+          ],
+          "lldp-remote-port-lag-info": {
+            "lldp-remote-port-lag-enabled": false,
+            "lldp-remote-port-lag-port-id": 0,
+            "lldp-remote-port-lag-support": true
+          },
+          "lldp-remote-port-mgmt-address": "192.168.1.58",
+          "lldp-remote-port-mac-phy-status": {
+            "lldp-remote-port-mau-type": 30,
+            "lldp-remote-port-aneg-suport": true,
+            "lldp-remote-port-aneg-enabled": true,
+            "lldp-remote-port-aneg-advertised-cap": "ECC1"
+          },
+          "lldp-remote-port-mgmt-address-ipv6": "fe80::3c14:d8ff:fe1f:8720"
+        }
+      }
+    ],
+    "Ethernet23": [
+      {
+        "mac": "32:38:3A:37:30:3A-34-65-3A-38-39-3A-37-33-3A-33-39",
+        "port": "Ethernet23",
+        "capability": [
+          "Bridge",
+          "WLAN Access Point",
+          "Router",
+          "Station Only"
+        ],
+        "description": "Debian GNU/Linux 11 (bullseye) Linux 4.19.152-ui-alpin",
+        "management-ips": [
+          "192.168.1.1",
+          "2001:db8:1000::1"
+        ],
+        "lldp-remote-port-info": {
+          "lldp-remote-ttl": 120,
+          "lldp-remote-port-id": "28:70:4E:89:73:39",
+          "lldp-remote-sys-capab": [
+            "Bridge",
+            "WLAN Access Point",
+            "Router",
+            "Station Only"
+          ],
+          "lldp-remote-sys-descr": "Debian GNU/Linux 11 (bullseye) Linux 4.19.152-ui-alpin",
+          "lldp-remote-port-descr": "eth0",
+          "lldp-remote-port-id-type": "MAC Address",
+          "lldp-remote-port-max-mtu": 0,
+          "lldp-remote-enabled-capab": [
+            "Bridge",
+            "Router"
+          ],
+          "lldp-remote-port-lag-info": {
+            "lldp-remote-port-lag-enabled": false,
+            "lldp-remote-port-lag-port-id": 0,
+            "lldp-remote-port-lag-support": true
+          },
+          "lldp-remote-port-mgmt-address": "192.168.1.1",
+          "lldp-remote-port-mac-phy-status": {
+            "lldp-remote-port-mau-type": 30,
+            "lldp-remote-port-aneg-suport": true,
+            "lldp-remote-port-aneg-enabled": true,
+            "lldp-remote-port-aneg-advertised-cap": "6CC1"
+          },
+          "lldp-remote-port-mgmt-address-ipv6": "2001:db8:1000::1"
+        }
+      }
+    ]
+  },
+  "downstream": {}
+}
+
+
+3.2.21-US
+{
+    "downstream": {},
+    "upstream": {
+      "Ethernet0": [
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "ECS4150-28P-TIP",
+          "mac": "E4:9D:73:1B:5F:20",
+          "management_ips": [
+            "172.16.2.45"
+          ],
+          "name": "",
+          "port": "Ethernet Port on unit 1, port 9"
+        }
+      ],
+      "Ethernet2": [
+        {
+          "capability": [
+            "Bridge",
+            "Router",
+            "Wlan",
+            "Station"
+          ],
+          "description": "AP - Name: EAP102_testlab, Model: EAP-102, Venue: 000-Testbed, Required VLANs: ",
+          "mac": "C0:C9:89:91:B6:AE",
+          "management_ips": [
+            "172.16.1.102",
+            "fe80::24cd:e1ff:fe9e:bd5d"
+          ],
+          "name": "Edgecore EAP102",
+          "port": "eth0"
+        }
+      ]
+    }
+}
+
+AP
+
+3.2.11-US
+"lldp-peers": {
+    "downstream": {},
+    "upstream": {
+      "WAN": [
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "USW-Pro-24-PoE, 7.1.26.15869, Linux 3.6.5",
+          "mac": "d0:21:f9:4d:7b:75"
+        },
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "AP - Name: API Test RBAC infraDisplayName, Model: EAP-101, Venue: Default Venue, Required VLANs: ",
+          "mac": "be:58:34:9e:79:8e",
+          "management_ips": [
+            "192.168.3.186",
+            "fe80::bc58:34ff:fe9e:798e"
+          ]
+        },
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "AP - Name: AP-445f, Model: EAP-101, Venue: Default Venue, Required VLANs: ",
+          "mac": "90:3c:b3:6c:44:5f",
+          "management_ips": [
+            "192.168.3.63",
+            "fe80::a8ff:4aff:fe2b:ef0e"
+          ]
+        },
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "AP - Name: AP-6ed3, Model: EAP-101, Venue: Default Venue, Required VLANs: 30",
+          "mac": "90:3c:b3:b1:6e:d3",
+          "management_ips": [
+            "192.168.3.111",
+            "fe80::28ef:38ff:fe8f:e597"
+          ]
+        },
+        {
+          "capability": [
+            "Wlan"
+          ],
+          "description": "Debian GNU/Linux 12 (bookworm) Linux 6.12.25+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.25-1+rpt1 (2025-04-30) aarch64",
+          "mac": "d8:3a:dd:c1:90:7b",
+          "management_ips": [
+            "192.168.3.103",
+            "fe80::6c2d:ff5a:70ab:9034"
+          ]
+        },
+        {
+          "capability": [
+            "Wlan"
+          ],
+          "description": "Debian GNU/Linux 12 (bookworm) Linux 6.12.34+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.34-1+rpt1~bookworm (2025-06-26) aarch64",
+          "mac": "88:a2:9e:16:3f:49",
+          "management_ips": [
+            "192.168.3.149",
+            "fe80::294a:48aa:9d80:56df"
+          ]
+        },
+        {
+          "capability": [
+            "Wlan"
+          ],
+          "description": "Debian GNU/Linux 12 (bookworm) Linux 6.12.34+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.34-1+rpt1~bookworm (2025-06-26) aarch64",
+          "mac": "88:a2:9e:16:3f:aa",
+          "management_ips": [
+            "192.168.3.247",
+            "fe80::294c:7fe0:76ec:e2b5"
+          ]
+        },
+        {
+          "capability": [
+            "Wlan"
+          ],
+          "description": "Debian GNU/Linux 12 (bookworm) Linux 6.12.34+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.34-1+rpt1~bookworm (2025-06-26) aarch64",
+          "mac": "88:a2:9e:03:c9:00",
+          "management_ips": [
+            "192.168.3.79",
+            "fe80::a47f:3053:8f8f:8e77"
+          ]
+        },
+        {
+          "capability": [
+            "Wlan"
+          ],
+          "description": "Debian GNU/Linux 12 (bookworm) Linux 6.12.34+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.34-1+rpt1~bookworm (2025-06-26) aarch64",
+          "mac": "88:a2:9e:16:3f:c0",
+          "management_ips": [
+            "192.168.3.244",
+            "fe80::774d:d07c:afc1:f063"
+          ]
+        }
+      ]
+    }
+}
+
+3.4.16
+"lldp-peers": {
+    "downstream": {},
+    "upstream": {
+      "WAN": [
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "AP - Name: Cig-660a, Model: WF-660a, Venue: test_venue, Required VLANs: ",
+          "lldp-med": {
+            "capability": [
+              "Capabilities",
+              "Policy",
+              "Location",
+              "MDI/PSE",
+              "MDI/PD",
+              "Inventory"
+            ],
+            "device-type": "Network Connectivity Device",
+            "inventory": {
+              "software": "5.4.164"
+            }
+          },
+          "mac": "d4:ba:ba:a1:66:00",
+          "management_ips": [
+            "172.16.222.114",
+            "fe80::c45c:6dff:feb8:f068"
+          ],
+          "port": {
+            "autoneg": {
+              "advertised": [
+                "10Base-T",
+                "100Base-TX",
+                "1000Base-T"
+              ],
+              "mau_type": "1000BaseTFD - Four-pair Category 5 UTP, full duplex mode"
+            },
+            "descr": "eth0",
+            "id": {
+              "type": "mac",
+              "value": "d4:ba:ba:a1:66:00"
+            },
+            "ttl": "120"
+          },
+          "vlan": [
+            {
+              "pvid": true,
+              "value": "vlan4090",
+              "vlan-id": "4090"
+            }
+          ]
+        },
+        {
+          "capability": [
+            "Bridge",
+            "Router"
+          ],
+          "description": "AP - Name: WF-188n, Model: WF-188n, Venue: RRM_venue, Required VLANs: ",
+          "lldp-med": {
+            "capability": [
+              "Capabilities",
+              "Policy",
+              "Location",
+              "MDI/PSE",
+              "MDI/PD",
+              "Inventory"
+            ],
+            "device-type": "Network Connectivity Device",
+            "inventory": {
+              "software": "5.4.164"
+            }
+          },
+          "mac": "d4:ba:ba:a1:40:7a",
+          "management_ips": [
+            "172.16.222.122",
+            "fe80::c06b:40ff:feae:80f0"
+          ],
+          "port": {
+            "autoneg": {
+              "advertised": [
+                "10Base-T",
+                "100Base-TX",
+                "1000Base-T"
+              ],
+              "mau_type": "1000BaseTFD - Four-pair Category 5 UTP, full duplex mode"
+            },
+            "descr": "eth0",
+            "id": {
+              "type": "mac",
+              "value": "d4:ba:ba:a1:40:7a"
+            },
+            "ttl": "120"
+          },
+          "vlan": [
+            {
+              "pvid": true,
+              "value": "vlan4090",
+              "vlan-id": "4090"
+            }
+          ]
+        }
+      ]
+    }
+}
+
+
+
+system_name: "",
+system_description: "",
+chasis_id: "",
+management_ips: ["",""]
+port_id_description: ""

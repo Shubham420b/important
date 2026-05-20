@@ -1,0 +1,2 @@
+export const EError = ['ETIMEDOUT', 'ENOTFOUND', 'ECONNREFUSED', 'ECONNRESET', 'ERR_CANCELED']
+export const SERVICE_TIMEOUT = 30 * 1000

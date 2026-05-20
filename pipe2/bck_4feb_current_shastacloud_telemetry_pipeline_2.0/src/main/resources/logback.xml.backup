@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- ================================================================== -->
+    <!-- PRODUCTION-GRADE LOGBACK CONFIGURATION                            -->
+    <!-- Optimized for ephemeral Spark batch jobs (5-min runs)             -->
+    <!-- Designed for: CloudWatch, Grafana Loki, ELK, EMR logging          -->
+    <!-- ================================================================== -->
+
+    <!-- Property: Log level from environment (default: INFO) -->
+    <property name="LOG_LEVEL" value="${PIPELINE_LOG_LEVEL:-INFO}"/>
+
+    <!-- Property: Application name -->
+    <property name="APP_NAME" value="shastacloud-telemetry-pipeline"/>
+
+    <!-- Property: Environment (dev/staging/prod) -->
+    <property name="ENVIRONMENT" value="${DEPLOYMENT_ENV:-production}"/>
+
+    <!-- ================================================================== -->
+    <!-- CONSOLE APPENDER (Primary for EMR/Docker/K8s)                     -->
+    <!-- JSON format for log aggregation (CloudWatch, Loki, ELK)           -->
+    <!-- ================================================================== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- Async wrapper for performance (critical for high-throughput jobs) -->
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <!-- JSON structured logging -->
+            <timestampPattern>yyyy-MM-dd'T'HH:mm:ss.SSSZ</timestampPattern>
+            <timeZone>UTC</timeZone>
+
+            <!-- Add context fields for filtering in log aggregation tools -->
+            <customFields>{"app":"${APP_NAME}","env":"${ENVIRONMENT}"}</customFields>
+
+            <!-- Include MDC fields (e.g., job_id, batch_id, trace_id) -->
+            <includeMdcKeyName>job_id</includeMdcKeyName>
+            <includeMdcKeyName>batch_id</includeMdcKeyName>
+            <includeMdcKeyName>trace_id</includeMdcKeyName>
+
+            <!-- Include caller data (file/line) only for ERROR+ (performance) -->
+            <includeCallerData>false</includeCallerData>
+
+            <!-- Include stack trace for exceptions -->
+            <throwableConverter class="net.logstash.logback.stacktrace.ShortenedThrowableConverter">
+                <maxDepthPerThrowable>30</maxDepthPerThrowable>
+                <maxLength>8192</maxLength>
+                <shortenedClassNameLength>30</shortenedClassNameLength>
+                <exclude>sun\.reflect\..*</exclude>
+                <exclude>java\.lang\.reflect\..*</exclude>
+            </throwableConverter>
+        </encoder>
+    </appender>
+
+    <!-- ================================================================== -->
+    <!-- ASYNC CONSOLE APPENDER (Wraps CONSOLE for non-blocking writes)    -->
+    <!-- Critical for high-throughput: prevents logging from blocking jobs -->
+    <!-- ================================================================== -->
+    <appender name="ASYNC_CONSOLE" class="ch.qos.logback.classic.AsyncAppender">
+        <!-- Reference to sync appender -->
+        <appender-ref ref="CONSOLE"/>
+
+        <!-- Queue size: larger for burst logging (e.g., during aggregations) -->
+        <queueSize>512</queueSize>
+
+        <!-- Discard threshold: drop DEBUG/TRACE logs if queue fills up -->
+        <discardingThreshold>0</discardingThreshold>
+
+        <!-- Never block: drop logs rather than slow down job -->
+        <neverBlock>true</neverBlock>
+
+        <!-- Include caller data for ERROR logs -->
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <!-- ================================================================== -->
+    <!-- FILE APPENDER (Optional: for local development/debugging)         -->
+    <!-- Disabled by default for EMR (logs go to CloudWatch via CONSOLE)   -->
+    <!-- ================================================================== -->
+    <!--
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>/var/log/spark/${APP_NAME}.log</file>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>/var/log/spark/${APP_NAME}-%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+    -->
+
+    <!-- ================================================================== -->
+    <!-- LOGGER CONFIGURATION                                               -->
+    <!-- ================================================================== -->
+
+    <!-- Application loggers -->
+    <logger name="shasta.telemetry.datapipeline" level="${LOG_LEVEL}"/>
+
+    <!-- Spark loggers: reduce noise -->
+    <logger name="org.apache.spark" level="WARN"/>
+    <logger name="org.apache.spark.sql" level="WARN"/>
+    <logger name="org.apache.spark.storage" level="ERROR"/>
+    <logger name="org.apache.hadoop" level="WARN"/>
+
+    <!-- Delta Lake: INFO for writes, WARN for reads (avoid spam) -->
+    <logger name="io.delta" level="INFO"/>
+    <logger name="io.delta.sql" level="WARN"/>
+
+    <!-- Kafka: reduce noise -->
+    <logger name="org.apache.kafka" level="WARN"/>
+    <logger name="kafka" level="WARN"/>
+
+    <!-- AWS SDK: ERROR only (very noisy at DEBUG) -->
+    <logger name="com.amazonaws" level="ERROR"/>
+    <logger name="software.amazon.awssdk" level="ERROR"/>
+
+    <!-- HikariCP (DB connection pool): WARN -->
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+
+    <!-- Netty: ERROR only -->
+    <logger name="io.netty" level="ERROR"/>
+
+    <!-- OpenSearch: WARN -->
+    <logger name="org.opensearch" level="WARN"/>
+
+    <!-- ================================================================== -->
+    <!-- ROOT LOGGER                                                        -->
+    <!-- ================================================================== -->
+    <root level="${LOG_LEVEL}">
+        <!-- Use ASYNC for performance -->
+        <appender-ref ref="ASYNC_CONSOLE"/>
+        <!-- Optionally enable FILE appender for debugging -->
+        <!-- <appender-ref ref="FILE"/> -->
+    </root>
+
+    <!-- ================================================================== -->
+    <!-- PERFORMANCE TUNING NOTES                                           -->
+    <!-- ================================================================== -->
+    <!--
+    1. AsyncAppender prevents logging from blocking job execution
+    2. neverBlock=true drops logs if queue fills (better than blocking)
+    3. JSON format enables structured querying in CloudWatch/Loki/ELK
+    4. Spark/Hadoop loggers set to WARN to reduce noise
+    5. No file appender by default (EMR logs to CloudWatch automatically)
+    6. LOG_LEVEL env var allows runtime control without rebuild
+
+    Environment Variables:
+    - PIPELINE_LOG_LEVEL: DEBUG, INFO, WARN, ERROR (default: INFO)
+    - DEPLOYMENT_ENV: dev, staging, production (for filtering in logs)
+
+    Example:
+    export PIPELINE_LOG_LEVEL=DEBUG
+    export DEPLOYMENT_ENV=staging
+    spark-submit (with class option) shasta.telemetry.datapipeline.app.Main ...
+    -->
+</configuration>

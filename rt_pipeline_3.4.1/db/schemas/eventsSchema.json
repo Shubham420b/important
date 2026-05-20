@@ -1,0 +1,297 @@
+{
+   "Brand": "Edgecore",
+   "sourceIdentifierKey": "device_serial",
+   "schemaDefinition": [
+      {
+         "topic": [
+            "device_event_queue",
+            "cloud_event_queue"
+         ],
+         "type": "kpi",
+         "schema": [
+            {
+               "entity": "events",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "payload",
+                     "dataType": "JSONB",
+                     "columnName": "payload",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "event_type",
+                     "dataType": "TEXT",
+                     "columnName": "event_type",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "display_name",
+                     "dataType": "TEXT",
+                     "columnName": "display_name",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "source",
+                     "dataType": "TEXT",
+                     "columnName": "source",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "impact",
+                     "dataType": "TEXT",
+                     "columnName": "impact",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "description",
+                     "dataType": "TEXT",
+                     "columnName": "description",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_events",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "timestamp",
+                     "dataType": "timestamp",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "infra_id",
+                     "dataType": "TEXT",
+                     "columnName": "infra_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_name",
+                     "dataType": "TEXT",
+                     "columnName": "venue_name",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac",
+                     "dataType": "TEXT",
+                     "columnName": "mac",
+                     "columnConstraints": ""
+                  },               
+                  {
+                     "name": "vendor",
+                     "dataType": "TEXT",
+                     "columnName": "vendor",
+                     "columnConstraints": ""
+                  },                  
+                  {
+                     "name": "ssid",
+                     "dataType": "TEXT",
+                     "columnName": "ssid",
+                     "columnConstraints": ""
+                  },                  
+                  {
+                     "name": "channel",
+                     "dataType": "TEXT",
+                     "columnName": "channel",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "band",
+                     "dataType": "TEXT",
+                     "columnName": "band",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "event_type",
+                     "dataType": "TEXT",
+                     "columnName": "event_type",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "connected_time",
+                     "dataType": "BIGINT",
+                     "columnName": "connected_time",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "s3_status",
+                     "dataType": "TEXT",
+                     "columnName": "s3_status",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "alerts",
+               "isHypertable": true,
+               "chunkInterval": "5 days",
+               "timeseriesColumn": "created_at",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "id",
+                     "dataType": "SERIAL",
+                     "columnName": "id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "alert_type",
+                     "dataType": "TEXT",
+                     "columnName": "alert_type",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "description",
+                     "dataType": "TEXT",
+                     "columnName": "description",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "created_at",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "created_at",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "updated_at",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "updated_at",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "alert_status",
+                     "dataType": "TEXT",
+                     "columnName": "alert_status",
+                     "columnConstraints": " DEFAULT 'open'"
+                  },
+                  {
+                     "name": "alert_id",
+                     "dataType": "INT",
+                     "columnName": "alert_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "auth0_id",
+                     "dataType": "TEXT",
+                     "columnName": "auth0_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "affected_entities",
+                     "dataType": "JSONB",
+                     "columnName": "affected_entities",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "affected_venues",
+                     "dataType": "INT[]",
+                     "columnName": "affected_venues",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "affected_infras",
+                     "dataType": "INT[]",
+                     "columnName": "affected_infras",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "alert_impact",
+                     "dataType": "INT",
+                     "columnName": "alert_impact",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "alert_code",
+                     "dataType": "TEXT",
+                     "columnName": "alert_code",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "infra_id",
+                     "dataType": "INT",
+                     "columnName": "infra_id",
+                     "columnConstraints": ""
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  template:
+    metadata:
+      labels:
+       app: {{ .Chart.Name }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image }}:{{ .Values.tag }}"
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          ports:
+            - containerPort: 5002
+
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          env:
+            - name: AUDIENCE
+              value: {{ .Values.AUDIENCE }}
+            - name: DOMAIN
+              value: {{ .Values.DOMAIN }}
+            - name: CONNECTION_ID
+              value: {{ .Values.CONNECTION_ID }}
+            - name: DB_HOST
+              value: {{ .Values.DB_HOST }}
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: {{ .Values.DB_USER }}
+            - name: DB_PASSWORD
+              value: {{ .Values.DB_PASSWORD }}
+            - name: DB_NAME
+              value: {{ .Values.DB_NAME }}
+            - name: MGMT_CLIENT_ID
+              value: {{ .Values.MGMT_CLIENT_ID }}
+            - name: MGMT_CLIENT_SECRET
+              value: {{ .Values.MGMT_CLIENT_SECRET }}
+            - name: CONNECTION
+              value: {{ .Values.CONNECTION }}
+            - name: USER_PASSWORD
+              value: {{ .Values.USER_PASSWORD }}
+            - name: KAFKA
+              value: {{ .Values.KAFKA }}
+            - name: STAGGING
+              value: "true"
+            - name: TIP_USERID
+              value: {{ .Values.TIP_USERID }}
+            - name: TIP_PASSWORD
+              value: {{ .Values.TIP_PASSWORD }}
+            - name: TIPAUTH
+              value: {{ .Values.TIPAUTH }}
+            - name: TIP_REST_API_BASEURL
+              value: {{ .Values.TIP_REST_API_BASEURL }}
+            - name: SES_ACCESS_KEY
+              value: {{ .Values.SES_ACCESS_KEY }}
+            - name: SES_SECRET_ACCESS_KEY
+              value: {{ .Values.SES_SECRET_ACCESS_KEY }}
+            - name: REGION
+              value: {{ .Values.REGION }}
+            - name: WEB_HOST
+              value: {{ .Values.WEB_HOST }}
+            - name: BUCKET
+              value: {{ .Values.BUCKET }}
+            - name: ORG_FOLDER
+              value: {{ .Values.ORG_FOLDER }}
+            - name: ENABLED_HTTPS
+              value: "true"
+            - name: BASE_URL
+              value: {{ .Values.BASE_URL }}
+            - name: SWAGGER_USER
+              value: {{ .Values.SWAGGER_USER }}
+            - name: SWAGGER_PASSWORD
+              value: {{ .Values.SWAGGER_PASSWORD }}
+            - name: EVENT_NAMESPACE
+              value: {{ .Values.EVENT_NAMESPACE }}
+            - name: SQS_QUEUE_URL
+              value: {{ .Values.SQS_QUEUE_URL }}
+            - name: TIP_GATEWAY_URL
+              value: {{ .Values.TIP_GATEWAY_URL }}
+            - name: SEND_EVENT
+              value: {{ .Values.SEND_EVENT }}
+            - name: NODE_ENV
+              value: {{ .Values.NODE_ENV }}
+            - name: TOKEN_KEY
+              value: {{ .Values.TOKEN_KEY }}
+            - name: ISSUER
+              value: {{ .Values.ISSUER }}
+            - name: IDENTITY_FOLDER
+              value: {{ .Values.IDENTITY_FOLDER }}
+            - name: TOKEN_SECRET_KEY
+              value: {{ .Values.TOKEN_SECRET_KEY }}
+            - name: ELASTIC_URL
+              value: {{ .Values.ELASTIC_URL }}
+            - name: ELASTIC_USERNAME
+              value: {{ .Values.ELASTIC_USERNAME }}
+            - name: ELASTIC_PASSWORD
+              value: {{ .Values.ELASTIC_PASSWORD }}
+            - name: AUTH_CLIENT_SECRET
+              value: {{ .Values.AUTH_CLIENT_SECRET }}
+            - name: REDIS_URL
+              value: {{ .Values.REDIS_URL }}
+            - name: SWAGGER_API_KEY
+              value: {{ .Values.SWAGGER_API_KEY }}
+            - name: AUTH_CLIENT_ID
+              value: {{ .Values.AUTH_CLIENT_ID }}
+            - name: AES_KEY
+              value: {{ .Values.AES_KEY }}   
+            - name: AES_IV
+              value: {{ .Values.AES_IV }}
+            - name: GOOGLE_API_KEY
+              value: {{ .Values.GOOGLE_API_KEY }}
+            - name: WEB_APP_CLIENT_ID
+              value: {{ .Values.WEB_APP_CLIENT_ID }}
+            - name: MSK_CLUSTER_ARN
+              value: {{ .Values.MSK_CLUSTER_ARN }}
+            - name: KAFKA_TYPE
+              value: {{ .Values.KAFKA_TYPE }} 
+              

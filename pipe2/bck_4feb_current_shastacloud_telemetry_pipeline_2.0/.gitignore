@@ -1,0 +1,24 @@
+*.class
+*.log
+paho*
+MqttSub.scala
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+*.class
+*.log
+*.conf
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+/project/target/*
+/project/project/*
+/src/main/scala/dumpFiles
+/target/*
+.bsp
+.idea
+.metals
+.vscode
+
+.DS_Store
+#src/main/Slf4jLogger/testkafka.Slf4jLogger
+#src/main/resources/data.json
+#src/main/Slf4jLogger/Dummy.Slf4jLogger

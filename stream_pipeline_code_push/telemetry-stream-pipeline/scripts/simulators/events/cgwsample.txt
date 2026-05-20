@@ -1,0 +1,35 @@
+# 1. log
+{"type":"infrastructure_realtime_event_message","event_type":"log","payload":{"jsonrpc":"2.0","method":"log","params":{"log":"uc-plat: Failed to parse the LAG member state information","serial":"020000000015","severity":3}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":23792,"shasta-infra-category":2,"shasta-org":305,"shasta-site-venue":10534,"shasta-venue":10534},"timestamp":1778465705426706}
+
+# 2. reply
+{"type":"infrastructure_realtime_event_message","event_type":"reply","payload":{"id":337,"jsonrpc":"2.0","result":{"serial":"020000000016","status":{"error":0,"text":"triggered command action", "resultcode": 0},"uuid":1778465346}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":23532,"shasta-infra-category":2,"shasta-org":1309,"shasta-site-venue":2797,"shasta-venue":2797},"timestamp":1778466016520962}
+
+# 3. pipeline.unit.boot-up
+{"type": "infrastructure_realtime_event_message", "event_type": "pipeline.unit.boot-up", "timestamp": 1778466014, "payload": "{\"method\": \"event\", \"params\": {\"serial\": \"020000000016\", \"data\": {\"event\": [\"1778466014\", {\"type\": \"pipeline.unit.boot-up\", \"payload\": {\"site_id\": null, \"infra_category_name\": \"Switch\", \"reason\": \"Unknown\"}, \"cloud-header\": {}, \"timestamp\": 1778466014}]}}}"}
+
+# 4. wired.carrier-down
+{"type":"infrastructure_realtime_event_message","event_type":"event","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778466976,{"payload":{"name":"Ethernet3"},"type":"wired.carrier-down"}]},"serial":"020000000017"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":20276,"shasta-infra-category":2,"shasta-org":274,"shasta-site-venue":960,"shasta-venue":960},"timestamp":1778466978313178}
+
+# 5. wifi.start
+{"type":"infrastructure_realtime_event_message","event_type":"wifi.start","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778468156,{"payload":{"band":"2G","bssid":"02:00:00:00:00:18","channel":6,"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-venue":908},"ssid":"Wifi_Err_Unknown"},"type":"wifi.start"}]},"serial":"020000000019"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-site-venue":908,"shasta-venue":908},"timestamp":1778468189192312}
+
+# 6. wifi.stop
+{"type":"infrastructure_realtime_event_message","event_type":"wifi.stop","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778468158,{"payload":{"band":"2G","bssid":"02:00:00:00:00:18","channel":6,"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-venue":908},"ssid":"Wifi_Err_Unknown"},"type":"wifi.stop"}]},"serial":"020000000019"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-site-venue":908,"shasta-venue":908},"timestamp":1778468189192841}
+
+# 7. wired.carrier-up
+{"type":"infrastructure_realtime_event_message","event_type":"wired.carrier-up","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778468158,{"payload":{"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-venue":908},"name":"WAN1"},"type":"wired.carrier-up"}]},"serial":"020000000019"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":22996,"shasta-infra-category":1,"shasta-org":239,"shasta-site-venue":908,"shasta-venue":908},"timestamp":1778468189192682}
+
+# 8. unit.boot-up
+{"type":"infrastructure_realtime_event_message","event_type":"unit.boot-up","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778222153,{"payload":{"cause":""},"type":"unit.boot-up"}]},"serial":"02000000001a"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":21453,"shasta-infra-category":1,"shasta-org":239,"shasta-site-venue":908,"shasta-venue":908},"timestamp":1778468190412393}
+
+# 9. deviceupdate
+{"type":"infrastructure_realtime_event_message","event_type":"deviceupdate","payload":{"jsonrpc":"2.0","method":"deviceupdate","params":{"currentPassword":"REDACTED","serial":"02000000001b"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":21450,"shasta-infra-category":1,"shasta-org":239,"shasta-site-venue":908,"shasta-venue":908},"timestamp":1778468238832301}
+
+# 10. client.hostapd-radius.no-response
+{"type":"infrastructure_realtime_event_message","event_type":"client.hostapd-radius","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778237610,{"payload":{"aaa_rtt":0,"aaa_username":"02000000001c","band":"5G","bssid":"02:00:00:00:00:1d","channel":157,"client":"02:00:00:00:00:1c","cloud-header":{"shasta-infra":23004,"shasta-infra-category":1,"shasta-org":199,"shasta-venue":435},"cloud-id":"554","medium":"wireless","port":1814,"server":"203.0.113.2","server_type":"auth","ssid":"OpenAAA_DVLAN_SRL_NW_Iso","sub_type":"aaa-no-response"},"type":"client.hostapd-radius"}]},"serial":"02000000001e"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":23004,"shasta-infra-category":1,"shasta-org":199,"shasta-site-venue":435,"shasta-venue":435},"timestamp":1778237611233489}
+
+# 11. client.hostapd-radius.rejected
+{"type":"infrastructure_realtime_event_message","event_type":"client.hostapd-radius","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778311217,{"payload":{"aaa_rtt":102,"band":"2G","bssid":"02:00:00:00:00:1f","channel":1,"client":"02:00:00:00:00:20","cloud-header":{"shasta-infra":20785,"shasta-infra-category":1,"shasta-org":282,"shasta-venue":834},"cloud-id":"754","medium":"wireless","port":1814,"server":"203.0.113.3","server_type":"auth","ssid":"OpenAAA_Auto","sub_type":"aaa-rejected"},"type":"client.hostapd-radius"}]},"serial":"020000000021"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":20785,"shasta-infra-category":1,"shasta-org":282,"shasta-site-venue":834,"shasta-venue":834},"timestamp":1778311218819543}
+
+# 12. client.key-mismatch
+{"type":"infrastructure_realtime_event_message","event_type":"client.key-mismatch","payload":{"jsonrpc":"2.0","method":"event","params":{"data":{"event":[1778457114,{"payload":{"bssid":"02:00:00:00:00:22","client":"02:00:00:00:00:23","cloud-header":{"shasta-infra":20358,"shasta-infra-category":1,"shasta-org":36,"shasta-venue":1122},"cloud-id":"1916","ssid":"pan_regression"},"type":"client.key-mismatch"}]},"serial":"020000000024"}},"reporter_shard_id":0,"cloud-header":{"shasta-infra":20358,"shasta-infra-category":1,"shasta-org":36,"shasta-site-venue":1122,"shasta-venue":1122},"timestamp":1778457115290218}

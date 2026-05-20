@@ -1,0 +1,49 @@
+import {
+  bind
+} from '@loopback/core';
+
+import {
+  asSpecEnhancer,
+  mergeOpenAPISpec,
+  OASEnhancer,
+  OpenApiSpec,
+  ReferenceObject,
+  SecuritySchemeObject
+} from '@loopback/rest';
+
+export type SecuritySchemeObjects = {
+  [securityScheme: string]: SecuritySchemeObject | ReferenceObject;
+};
+
+export const SECURITY_SCHEME_SPEC: SecuritySchemeObjects = {
+    BearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'Authentication Token'
+    },
+    sessionId: {
+        type: 'apiKey',
+        in: 'header',
+        name: 'session-id',
+        description: 'Identifier for this organization'
+    },
+};
+
+@bind(asSpecEnhancer)
+export class SecuritySpecEnhancer implements OASEnhancer {
+  name = 'bearerAuth';
+
+  modifySpec(spec: OpenApiSpec): OpenApiSpec {
+    const patchSpec = {
+      components: {
+        securitySchemes: SECURITY_SCHEME_SPEC,
+      },
+      security: [
+            {BearerAuth: [], sessionId: []},
+        ],
+    };
+    const mergedSpec = mergeOpenAPISpec(spec, patchSpec);
+    return mergedSpec;
+  }
+}

@@ -1,0 +1,36 @@
+name: Duplo-QA Config Pipeline
+on:
+  # (Optional) Allows users to trigger the workflow manually from the GitHub UI
+  workflow_dispatch:
+  # Triggers the workflow on push to matching branches
+  push:
+    branches:
+      - qa
+    paths:
+      - "terraform/**"
+jobs:
+  config-test01:
+    uses: shasta-cloud/shared-github-actions/.github/workflows/duplo-service-config.yml@main
+    with:
+      runner_label: self-hosted-test01-deploy
+      service: telemetry-pipeline-service
+      environment: qa
+      duplo_host: ${{ vars.DUPLO_HOST_NONPROD }}
+      duplo_tenant_name: test01-shasta
+    secrets:
+      DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}
+      SHASTA_CONTENT_APP_ID: ${{ secrets.SHASTA_CONTENT_APP_ID }}
+      SHASTA_CONTENT_APP_PRIVATE_KEY: ${{ secrets.SHASTA_CONTENT_APP_PRIVATE_KEY }}
+      
+  config-qa01:
+    uses: shasta-cloud/shared-github-actions/.github/workflows/duplo-service-config.yml@main
+    with:
+      runner_label: self-hosted-qa01-deploy
+      service: telemetry-pipeline-service
+      environment: qa01
+      duplo_host: ${{ vars.DUPLO_HOST_NONPROD }}
+      duplo_tenant_name: qa01-shasta
+    secrets:
+      DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}
+      SHASTA_CONTENT_APP_ID: ${{ secrets.SHASTA_CONTENT_APP_ID }}
+      SHASTA_CONTENT_APP_PRIVATE_KEY: ${{ secrets.SHASTA_CONTENT_APP_PRIVATE_KEY }}

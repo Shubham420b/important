@@ -1,0 +1,22 @@
+replicas: 2
+PodAnnotations:
+  instrumentation.opentelemetry.io/inject-nodejs: duploservices-otel-dev01/otel-instrumentation
+  k8s_grafana_com_scrape: true
+  k8s_grafana_com_metrics_scrapeInterval: "120s"
+  k8s_grafana_com_job: telemetry-metrics
+  k8s_grafana_com_metrics_path: /api/v1/metrics
+  k8s_grafana_com_metrics_portNumber: 5002
+PodLabels:
+  skip_instrument: beyla
+EnvFrom:
+  - SecretRef:
+      Name: telemetry-service-tf
+  - SecretRef:
+      Name: telemetry-service-external
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 120m
+  limits:
+    memory: 500Mi
+    cpu: 400m

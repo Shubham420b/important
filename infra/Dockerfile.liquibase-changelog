@@ -1,0 +1,5 @@
+FROM busybox:latest
+
+LABEL Description="Infrastructure service Liquibase Changelog Data"
+
+COPY db/changelog /changelog

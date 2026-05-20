@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: baseline.postgresql.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 001-4_2_v1_fix_issues.postgresql.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-4_2_v1_schema_changes.postgresql.sql
+      relativeToChangelogFile: true

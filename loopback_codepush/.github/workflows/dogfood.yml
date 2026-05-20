@@ -1,0 +1,58 @@
+name: Dogfood Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "dogfood"
+
+env:
+  duplo_host: https://shastacloud.duplocloud.net
+  duplo_token: "${{ secrets.DUPLO_TOKEN }}"
+  #duplo_token: AQAAANCMnd8BFdERjHoAwE_Cl-sBAAAAK7SSsfqioUieTTzoMifNJQAAAAACAAAAAAAQZgAAAAEAACAAAAC9qyH56IuMqoqfwHTyb37To2BspcgRBABAE8k2V6wGtwAAAAAOgAAAAAIAACAAAACWpdGCWnJP2T_QHURlFasgSxIvQ_PrdYw4ClJFAw90q7AAAACMFuHJMoVU96SPWzjQGD-hJRwtvp9jRjJtrYYrBpKq58SJdQC8qOWe4nXqHrKAmr0PlleUH-qP9BXoH5IZhC8ArXqvNmXgi2OmGNpJ9jZAViniCbm6CIKIeRuzRFN8DnJgDAQ_glANx-HiOLfCXGjgWahMA8igKrGeKl5hxccDCUxiUpbXiSmz7q__cgF83iSZ_K1MaRVHSXdMc8ujLBZzM3uAtnPvG-aZw64d4V8FHUAAAAC5J6Iv8Ny0rB_Rbl0OwUi8_vef-souTT5d-UQtot41OFOtOWMXxs_sgRTnlbd5QcOu748E7-8vpYQStnaxHq56
+  IMAGE_NAME: telemetry-service
+  TENANT_NAME: dev01-shasta
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    environment: staging
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v1
+      - name: Get AWS credentials
+        uses: duplocloud/ghactions-aws-jit@master
+        with:
+          tenant: default
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Docker Build and Push
+        uses: docker/build-push-action@v2
+        with:
+          context: .
+          push: true
+          file: ./Dockerfile
+          build-args: |
+            BASE_IMAGE=314033805673.dkr.ecr.ap-south-1.amazonaws.com/node:16-slim
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+    outputs:
+      image: "${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+  deploy:
+    needs:
+      - build
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to DuploCloud
+        uses: duplocloud/ghactions-service-update@master
+        with:
+          tenant: "${{ env.TENANT_NAME }}"
+          services: |-
+            [
+              { "Name": "telemetry-service", "Image": "${{ needs.build.outputs.image }}" }
+            ]

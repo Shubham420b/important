@@ -1,0 +1,22 @@
+{
+    orgClientsCount: {
+        "id1": 10,
+        "id2": 20
+    },
+    venueClientsCount: {
+        "id1": 10,
+        "id2": 20
+    },
+    infraClientsCount: {
+        "id1": 10,
+        "id2": 20
+    }
+}
+
+POST
+{
+    "orgIds": [],
+    "venueIds": [],
+    "infraIds": []
+}
+

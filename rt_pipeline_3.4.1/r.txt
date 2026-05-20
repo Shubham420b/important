@@ -1,0 +1,297 @@
+{
+  "jsonrpc": "2.0",
+  "method": "state",
+  "params": {
+    "serial": "e001a6807ee0",
+    "state": {
+      "aaa-stats": [],
+      "cloud-header": {
+        "shasta-infra": 19963,
+        "shasta-infra-category": 1,
+        "shasta-org": 104,
+        "shasta-venue": 793
+      },
+      "healthcheck": {
+        "data": {
+          "unit": {
+            "memory": 22
+          }
+        },
+        "sanity": 100
+      },
+      "interfaces": [
+        {
+          "clients": [
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:2eea:7fff:fe19:2b68"
+              ],
+              "last_seen": 0,
+              "mac": "2c:ea:7f:19:2b:68",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:3224:a9ff:fe0c:5630"
+              ],
+              "last_seen": 0,
+              "mac": "30:24:a9:0c:56:30",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv4_addresses": [
+                "192.168.6.153"
+              ],
+              "last_seen": 0,
+              "mac": "a8:27:c8:f3:75:28",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:dcc:71c0:b767:3d73"
+              ],
+              "last_seen": 0,
+              "mac": "b8:27:eb:37:e5:c1",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:c2c9:89ff:fe16:60f7"
+              ],
+              "last_seen": 0,
+              "mac": "c0:c9:89:16:60:f7",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv4_addresses": [
+                "192.168.6.1"
+              ],
+              "last_seen": 0,
+              "mac": "d0:21:f9:59:9a:69",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:dad0:90ff:fe3c:7a82"
+              ],
+              "last_seen": 0,
+              "mac": "d8:d0:90:3c:7a:82",
+              "ports": [
+                "WAN"
+              ]
+            },
+            {
+              "ipv6_addresses": [
+                "fe80:0:0:0:e65f:1ff:fe3d:68c2"
+              ],
+              "last_seen": 0,
+              "mac": "e4:5f:01:3d:68:c2",
+              "ports": [
+                "WAN"
+              ]
+            }
+          ],
+          "counters": {
+            "collisions": 0,
+            "multicast": 73247,
+            "rx_bytes": 8784386,
+            "rx_dropped": 2485,
+            "rx_errors": 0,
+            "rx_packets": 93249,
+            "tx_bytes": 364334,
+            "tx_dropped": 0,
+            "tx_errors": 0,
+            "tx_packets": 1238
+          },
+          "delta_counters": {
+            "rx_bytes": 75212,
+            "rx_packets": 815,
+            "tx_bytes": 3218,
+            "tx_packets": 10
+          },
+          "dns_servers": [
+            "192.168.6.1"
+          ],
+          "ipv4": {
+            "addresses": [
+              "192.168.6.78/24"
+            ],
+            "dhcp_server": "192.168.6.1",
+            "leasetime": 86400
+          },
+          "location": "/interfaces/0",
+          "name": "up0v0",
+          "uptime": 6214
+        }
+      ],
+      "link-state": {
+        "downstream": {
+          "LAN": {
+            "carrier": 0,
+            "counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_packets": 0
+            },
+            "delta_counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_failed": 0,
+              "tx_packets": 0,
+              "tx_retries": 0
+            }
+          }
+        },
+        "upstream": {
+          "WAN": {
+            "carrier": 1,
+            "counters": {
+              "collisions": 0,
+              "multicast": 73610,
+              "rx_bytes": 9175526,
+              "rx_dropped": 192,
+              "rx_errors": 0,
+              "rx_packets": 93454,
+              "tx_bytes": 376982,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_packets": 1341
+            },
+            "delta_counters": {
+              "collisions": 0,
+              "multicast": 667,
+              "rx_bytes": 78472,
+              "rx_dropped": 2,
+              "rx_errors": 0,
+              "rx_packets": 815,
+              "tx_bytes": 3346,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_failed": 0,
+              "tx_packets": 11,
+              "tx_retries": 0
+            },
+            "duplex": "full",
+            "speed": 1000
+          }
+        }
+      },
+      "lldp-peers": {
+        "downstream": {},
+        "upstream": {
+          "WAN": [
+            {
+              "capability": [
+                "Bridge"
+              ],
+              "description": "ECS2100-10P-TIPC ",
+              "lldp-med": {
+                "capability": [
+                  "Capabilities",
+                  "Policy",
+                  "Location",
+                  "MDI/PSE",
+                  "Inventory"
+                ],
+                "device-type": "Network Connectivity Device",
+                "inventory": {
+                  "firmware": "2.2.27.261",
+                  "hardware": "R01",
+                  "manufacturer": "Edge-Core",
+                  "model": "ECS2100-10P-TIPC",
+                  "serial": "EC2427000435"
+                }
+              },
+              "mac": "a8:27:c8:f3:75:28",
+              "management_ips": "192.168.6.153",
+              "port": {
+                "autoneg": {
+                  "advertised": [
+                    "10Base-T",
+                    "100Base-TX",
+                    "1000Base-T"
+                  ],
+                  "mau_type": "1000BaseTFD - Four-pair Category 5 UTP, full duplex mode"
+                },
+                "descr": "Ethernet Port on unit 1, port 6",
+                "id": {
+                  "type": "mac",
+                  "value": "a8:27:c8:f3:75:2e"
+                },
+                "mfs": "1522",
+                "ttl": "120"
+              },
+              "vlan": [
+                {
+                  "pvid": true,
+                  "value": "mgmt",
+                  "vlan-id": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rrm-info": [],
+      "shasta_offline_wd": {
+        "1": "[Thu Feb 26 10:17:36 UTC 2026] discovery: ok, ubus=ok, mem=ok, tmpfs=ok, cmd=ok, gw=default-gw-unreachable, inet=n/a, dns=n/a",
+        "2": "[Wed Feb 25 06:54:37 UTC 2026] discovery: gateway.json invalid, ubus=ok, mem=ok, tmpfs=ok, cmd=ok, gw=n/a, inet=n/a, dns=n/a",
+        "3": "[Wed Feb 25 07:14:03 UTC 2026] discovery: gateway.json invalid, ubus=ok, mem=ok, tmpfs=ok, cmd=ok, gw=n/a, inet=n/a, dns=n/a"
+      },
+      "unit": {
+        "cpu_load": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "load": [
+          0.000488,
+          0.015137,
+          0
+        ],
+        "localtime": 1772107316,
+        "memory": {
+          "buffered": 11177984,
+          "cached": 42713088,
+          "free": 718344192,
+          "total": 916353024
+        },
+        "temperature": [
+          52,
+          53
+        ],
+        "uptime": 6248
+      },
+      "version": 1
+    },
+    "uuid": 1772020217
+  }
+}

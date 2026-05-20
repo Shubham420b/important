@@ -1,0 +1,976 @@
+// request
+{
+    "timezoneOffset": -330,
+    "startDate": "2025-10-11",
+    "endDate": "2025-10-17",
+    "children": false
+}
+
+// loadTrend
+{
+    "loadTrend": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "avg_load": 10.86,
+            "min_load": 0,
+            "max_load": 59.57
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "avg_load": 10.61,
+            "min_load": 0,
+            "max_load": 56.69
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "avg_load": 10.76,
+            "min_load": 0,
+            "max_load": 55.03
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "avg_load": 10.22,
+            "min_load": 0,
+            "max_load": 47.27
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "avg_load": 10.61,
+            "min_load": 0,
+            "max_load": 50.78
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "avg_load": 10.2,
+            "min_load": 0,
+            "max_load": 52.15
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "avg_load": 10.75,
+            "min_load": 0,
+            "max_load": 56.79
+        }
+    ]
+}
+
+// memoryTrend
+{
+    "memoryTrend": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "used_memory": 20.65
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "used_memory": 20.66
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "used_memory": 20.66
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "used_memory": 20.67
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "used_memory": 20.68
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "used_memory": 20.68
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "used_memory": 20.69
+        }
+    ]
+}
+
+// userdeviceTrend
+{
+    "userdeviceTrend": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "device_count": 138
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "device_count": 112
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "device_count": 102
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "device_count": 153
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "device_count": 108
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "device_count": 113
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "device_count": 128
+        }
+    ]
+}
+
+// uplink
+{
+    "uplink": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "total_tx_data": 270.8,
+            "total_rx_data": 1873.66,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00006907907407407407,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0005332075925925926,
+            "avg_tx_rate": 0.00001741265419238683,
+            "avg_rx_rate": 0.0001204773326260288
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "total_tx_data": 282.63,
+            "total_rx_data": 1968.07,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00003789425925925926,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0002743785185185185,
+            "avg_tx_rate": 0.000018173329732510288,
+            "avg_rx_rate": 0.0001265474844393004
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "total_tx_data": 290.11,
+            "total_rx_data": 2038.5,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00004418490740740741,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.00031999675925925927,
+            "avg_tx_rate": 0.000018654468171296298,
+            "avg_rx_rate": 0.00013107618627829218
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "total_tx_data": 286.58,
+            "total_rx_data": 1906.06,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00026064972222222224,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0006103837962962963,
+            "avg_tx_rate": 0.000018427424704218108,
+            "avg_rx_rate": 0.00012256015142746913
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "total_tx_data": 241.07,
+            "total_rx_data": 1455.06,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00003695462962962963,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.00024307592592592592,
+            "avg_tx_rate": 0.000015500946630658437,
+            "avg_rx_rate": 0.00009356107529578189
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "total_tx_data": 304.29,
+            "total_rx_data": 1592.62,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.0008062892592592593,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0010325586111111112,
+            "avg_tx_rate": 0.00001998230535855004,
+            "avg_rx_rate": 0.00010458468859994745
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "total_tx_data": 5501.78,
+            "total_rx_data": 7232.48,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.01678660462962963,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0170309125,
+            "avg_tx_rate": 0.00035376659059927986,
+            "avg_rx_rate": 0.0004650512076903292
+        }
+    ]
+}
+
+{
+    "uplink": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "total_tx_data": 270.8,
+            "total_rx_data": 1873.66,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00006907907407407407,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0005332075925925926,
+            "avg_tx_rate": 0.00001741265419238683,
+            "avg_rx_rate": 0.0001204773326260288
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "total_tx_data": 282.63,
+            "total_rx_data": 1968.07,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00003789425925925926,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0002743785185185185,
+            "avg_tx_rate": 0.000018173329732510288,
+            "avg_rx_rate": 0.0001265474844393004
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "total_tx_data": 290.11,
+            "total_rx_data": 2038.5,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00004418490740740741,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.00031999675925925927,
+            "avg_tx_rate": 0.000018654468171296298,
+            "avg_rx_rate": 0.00013107618627829218
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "total_tx_data": 286.58,
+            "total_rx_data": 1906.06,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00026064972222222224,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0006103837962962963,
+            "avg_tx_rate": 0.000018427424704218108,
+            "avg_rx_rate": 0.00012256015142746913
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "total_tx_data": 241.07,
+            "total_rx_data": 1455.06,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.00003695462962962963,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.00024307592592592592,
+            "avg_tx_rate": 0.000015500946630658437,
+            "avg_rx_rate": 0.00009356107529578189
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "total_tx_data": 304.29,
+            "total_rx_data": 1592.62,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.0008062892592592593,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0010325586111111112,
+            "avg_tx_rate": 0.00001998230535855004,
+            "avg_rx_rate": 0.00010458468859994745
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "total_tx_data": 5501.78,
+            "total_rx_data": 7232.48,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0.01678660462962963,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0.0170309125,
+            "avg_tx_rate": 0.00035376659059927986,
+            "avg_rx_rate": 0.0004650512076903292
+        }
+    ],
+    "downlink": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "total_tx_data": 0,
+            "total_rx_data": 0,
+            "min_tx_rate": 0,
+            "max_tx_rate": 0,
+            "min_rx_rate": 0,
+            "max_rx_rate": 0,
+            "avg_tx_rate": 0,
+            "avg_rx_rate": 0
+        }
+    ]
+}
+
+// temperatureTrend
+{
+    "temperatureTrend": [
+        {
+            "label": "2025-10-09T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-10T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-11T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-12T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-13T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-14T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        },
+        {
+            "label": "2025-10-15T18:30:00.000Z",
+            "avg_temperature": 0,
+            "min_temperature": 0,
+            "max_temperature": 0
+        }
+    ]
+}
+
+// metrics
+{
+    "totalSwitchCount": 4,
+    "onlineSwitchCount": 1,
+    "criticalAlarms": 3,
+    "majorAlarms": 5,
+    "minorAlarms": 2,
+    "healthStatus": "Red",
+    "uptimeReported": "3600",
+    "firmwareVersion": "3.2.21",
+    "totalPorts": 68,
+    "onlinePorts": 23,
+    "connectedClients": 12
+}
+
+{
+    "EthernetStatus": {
+        "Ethernet0": {
+            "infraItemId": 1,
+            "infraName": "Switch-1",
+            "key": "Ethernet0",
+            "status": "Connected",
+            "speed": 1000,
+            "duplex": "full",
+            "name": null,
+            "portNumber": 1,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": true,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                }
+            ],
+            "errors": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                }
+            ],
+            "index": 0
+        },
+        "Ethernet1": {
+            "infraItemId": 1,
+            "infraName": "Switch-1",
+            "key": "Ethernet1",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 2,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 1
+        },
+        "Ethernet2": {
+            "key": "Ethernet2",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 3,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 2
+        },
+        "Ethernet3": {
+            "key": "Ethernet3",
+            "status": "Connected",
+            "speed": 1000,
+            "duplex": "full",
+            "name": null,
+            "portNumber": 4,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 5344.44,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                }
+            ],
+            "errors": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                }
+            ],
+            "index": 3
+        },
+        "Ethernet4": {
+            "key": "Ethernet4",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 5,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 4
+        },
+        "Ethernet5": {
+            "key": "Ethernet5",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 6,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 5
+        },
+        "Ethernet6": {
+            "key": "Ethernet6",
+            "status": "Connected",
+            "speed": 1000,
+            "duplex": "full",
+            "name": null,
+            "portNumber": 7,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 5816.67,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                }
+            ],
+            "errors": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                }
+            ],
+            "index": 6
+        },
+        "Ethernet7": {
+            "key": "Ethernet7",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 8,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 7
+        },
+        "Ethernet8": {
+            "key": "Ethernet8",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 9,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 8
+        },
+        "Ethernet9": {
+            "key": "Ethernet9",
+            "status": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 10,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "index": 9
+        }
+    },
+    "devices": {
+        "Ethernet0": [
+            {
+                "mac": "A8:27:C8:8A:99:20",
+                "port": "Ethernet0",
+                "capability": [
+                    "Bridge"
+                ],
+                "description": "ECS2100-28PP-TIPC ",
+                "management-ips": [
+                    "192.168.6.151"
+                ],
+                "lldp-remote-port-info": {
+                    "lldp-remote-ttl": 120,
+                    "lldp-remote-port-id": "A8:27:C8:8A:99:22",
+                    "lldp-remote-sys-capab": [
+                        "Bridge"
+                    ],
+                    "lldp-remote-sys-descr": "ECS2100-28PP-TIPC ",
+                    "lldp-remote-port-descr": "Ethernet Port on unit 1, port 2",
+                    "lldp-remote-port-id-type": "MAC Address",
+                    "lldp-remote-port-max-mtu": 1522,
+                    "lldp-remote-port-vlan-id": 1,
+                    "lldp-remote-enabled-capab": [
+                        "Bridge"
+                    ],
+                    "lldp-remote-port-lag-info": {
+                        "lldp-remote-port-lag-enabled": false,
+                        "lldp-remote-port-lag-port-id": 0,
+                        "lldp-remote-port-lag-support": true
+                    },
+                    "lldp-remote-port-power-info": {
+                        "lldp-remote-port-power-class": "PSE",
+                        "lldp-remote-port-power-mdi-enabled": true,
+                        "lldp-remote-port-power-mdi-support": true,
+                        "lldp-remote-port-power-pair-control": false,
+                        "lldp-remote-port-power-classification": "Class 0"
+                    },
+                    "lldp-remote-port-protocol-id": "00:27:42:42:03:00:00:02,88:09:01,88:8E",
+                    "lldp-remote-port-mgmt-address": "192.168.6.151",
+                    "lldp-remote-port-mac-phy-status": {
+                        "lldp-remote-port-mau-type": 30,
+                        "lldp-remote-port-aneg-suport": true,
+                        "lldp-remote-port-aneg-enabled": true,
+                        "lldp-remote-port-aneg-advertised-cap": "6C01"
+                    }
+                }
+            }
+        ],
+        "Ethernet3": [
+            {
+                "mac": "E4:9D:73:1C:0A:D7",
+                "port": "Ethernet3",
+                "capability": [
+                    "Bridge",
+                    "WLAN Access Point",
+                    "Router",
+                    "Station Only"
+                ],
+                "description": "AP - Name: AP-0ad7, Model: EAP-104, Venue: Access-Poin",
+                "management-ips": [
+                    "192.168.6.236",
+                    "fe80::e69d:73ff:fe1c:ad8"
+                ],
+                "lldp-remote-port-info": {
+                    "lldp-remote-ttl": 120,
+                    "lldp-remote-port-id": "E4:9D:73:1C:0A:D7",
+                    "lldp-remote-sys-capab": [
+                        "Bridge",
+                        "WLAN Access Point",
+                        "Router",
+                        "Station Only"
+                    ],
+                    "lldp-remote-sys-descr": "AP - Name: AP-0ad7, Model: EAP-104, Venue: Access-Poin",
+                    "lldp-remote-port-descr": "eth0",
+                    "lldp-remote-port-id-type": "MAC Address",
+                    "lldp-remote-port-max-mtu": 0,
+                    "lldp-remote-port-vlan-id": 4086,
+                    "lldp-remote-enabled-capab": [
+                        "Bridge",
+                        "Router"
+                    ],
+                    "lldp-remote-port-lag-info": {
+                        "lldp-remote-port-lag-enabled": false,
+                        "lldp-remote-port-lag-port-id": 0,
+                        "lldp-remote-port-lag-support": true
+                    },
+                    "lldp-remote-port-mgmt-address": "192.168.6.236",
+                    "lldp-remote-port-mac-phy-status": {
+                        "lldp-remote-port-mau-type": 30,
+                        "lldp-remote-port-aneg-suport": true,
+                        "lldp-remote-port-aneg-enabled": true,
+                        "lldp-remote-port-aneg-advertised-cap": "ECC1"
+                    },
+                    "lldp-remote-port-mgmt-address-ipv6": "fe80::e69d:73ff:fe1c:ad8"
+                }
+            }
+        ],
+        "Ethernet6": [
+            {
+                "mac": "98:19:2C:F9:C2:02",
+                "port": "Ethernet6",
+                "capability": [
+                    "Bridge",
+                    "WLAN Access Point",
+                    "Router",
+                    "Station Only"
+                ],
+                "description": "AP - Name: AP-c202, Model: EAP-102, Venue: Access-Poin",
+                "management-ips": [
+                    "192.168.6.92",
+                    "fe80::5c74:1eff:feaa:a5ba"
+                ],
+                "lldp-remote-port-info": {
+                    "lldp-remote-ttl": 120,
+                    "lldp-remote-port-id": "98:19:2C:F9:C2:02",
+                    "lldp-remote-sys-capab": [
+                        "Bridge",
+                        "WLAN Access Point",
+                        "Router",
+                        "Station Only"
+                    ],
+                    "lldp-remote-sys-descr": "AP - Name: AP-c202, Model: EAP-102, Venue: Access-Poin",
+                    "lldp-remote-port-descr": "eth0",
+                    "lldp-remote-port-id-type": "MAC Address",
+                    "lldp-remote-port-max-mtu": 0,
+                    "lldp-remote-port-vlan-id": 4090,
+                    "lldp-remote-enabled-capab": [
+                        "Bridge",
+                        "Router"
+                    ],
+                    "lldp-remote-port-lag-info": {
+                        "lldp-remote-port-lag-enabled": false,
+                        "lldp-remote-port-lag-port-id": 0,
+                        "lldp-remote-port-lag-support": true
+                    },
+                    "lldp-remote-port-mgmt-address": "192.168.6.92",
+                    "lldp-remote-port-mac-phy-status": {
+                        "lldp-remote-port-mau-type": 30,
+                        "lldp-remote-port-aneg-suport": true,
+                        "lldp-remote-port-aneg-enabled": true,
+                        "lldp-remote-port-aneg-advertised-cap": "ECC1"
+                    },
+                    "lldp-remote-port-mgmt-address-ipv6": "fe80::5c74:1eff:feaa:a5ba"
+                }
+            }
+        ]
+    },
+    "downstream": {},
+    "publicIp": "Unavailable",
+    "count": {
+        "All": 10,
+        "Connected": 3,
+        "POE": 2,
+        "Errors": 0
+    }
+}
+
+"switchStatus": "Online",
+            "criticalAlarms": 3,
+            "majorAlarms": 5,
+            "minorAlarms": 2, 

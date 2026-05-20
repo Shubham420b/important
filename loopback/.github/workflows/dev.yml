@@ -1,0 +1,97 @@
+name: Dev pipeline
+
+on:
+  push:
+    branches: [ dev ]
+
+jobs:
+  build: #For Testing Deployment
+    runs-on: [dev]
+    environment: Development
+    steps:
+    - uses: actions/checkout@v1
+    - run: |
+        docker build -t telemetry-service .
+    - run: |
+        docker tag telemetry-service:latest 588354938798.dkr.ecr.ap-south-1.amazonaws.com/telemetry-service:latest
+    # - name: aws login
+    #   uses: aws-actions/configure-aws-credentials@v1
+    #   with:
+    #       aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    #       aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    #       aws-region: ap-south-1
+    - name: docker private registry login 
+      run: aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 588354938798.dkr.ecr.ap-south-1.amazonaws.com
+    - name: push latest image to docker registry
+      run: docker push 588354938798.dkr.ecr.ap-south-1.amazonaws.com/telemetry-service:latest
+    - name: Apply deployment 
+      working-directory: helm
+      run: |
+          sed -i 's|<BASE_URL>|${{ secrets.BASE_URL }}|' values.yaml
+          sed -i 's|<BUCKET>|${{ secrets.BUCKET }}|' values.yaml
+          sed -i 's|<CONNECTION_ID>|${{ secrets.CONNECTION_ID }}|' values.yaml
+          sed -i 's|<DB_HOST>|${{ secrets.DB_HOST }}|' values.yaml
+          sed -i 's|<DB_NAME>|${{ secrets.DB_NAME }}|' values.yaml
+          sed -i 's|<DB_PASSWORD>|${{ secrets.DB_PASSWORD }}|' values.yaml
+          sed -i 's|<DB_USER>|${{ secrets.DB_USER }}|' values.yaml
+          sed -i 's|<EVENT_NAMESPACE>|${{ secrets.EVENT_NAMESPACE }}|' values.yaml
+          sed -i 's|<KAFKA>|${{ secrets.KAFKA }}|' values.yaml
+          sed -i 's|<MGMT_CLIENT_ID>|${{ secrets.MGMT_CLIENT_ID }}|' values.yaml
+          sed -i 's|<MGMT_CLIENT_SECRET>|${{ secrets.MGMT_CLIENT_SECRET }}|' values.yaml
+          sed -i 's|<ORG_FOLDER>|${{ secrets.ORG_FOLDER }}|' values.yaml
+          sed -i 's|<SEND_EVENT>|${{ secrets.SEND_EVENT }}|' values.yaml
+          sed -i 's|<SQS_QUEUE_URL>|${{ secrets.SQS_QUEUE_URL }}|' values.yaml
+          sed -i 's|<TIPAUTH>|${{ secrets.TIPAUTH }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY_URL>|${{ secrets.TIP_GATEWAY_URL }}|' values.yaml
+          sed -i 's|<TIP_PASSWORD>|${{ secrets.TIP_PASSWORD }}|' values.yaml
+          sed -i 's|<TIP_REST_API_BASEURL>|${{ secrets.TIP_REST_API_BASEURL }}|' values.yaml
+          sed -i 's|<TIP_USERID>|${{ secrets.TIP_USERID }}|' values.yaml
+          sed -i 's|<TOKEN_KEY>|${{ secrets.TOKEN_KEY }}|' values.yaml
+          sed -i 's|<USER_PASSWORD>|${{ secrets.USER_PASSWORD }}|' values.yaml
+          sed -i 's|<AWS_REGION>|${{ secrets.AWS_REGION }}|' values.yaml
+          sed -i 's|<AUDIENCE>|${{ secrets.AUDIENCE }}|' values.yaml
+          sed -i 's|<DOMAIN>|${{ secrets.DOMAIN }}|' values.yaml
+          sed -i 's|<CONNECTION>|${{ secrets.CONNECTION }}|' values.yaml
+          sed -i 's|<REGION>|${{ secrets.REGION }}|' values.yaml
+          sed -i 's|<SSL_CERT>|${{ secrets.SSL_CERT }}|' values.yaml
+          sed -i 's|<NODE_ENV>|${{ secrets.NODE_ENV }}|' values.yaml
+          sed -i 's|<WEB_HOST>|${{ secrets.WEB_HOST }}|' values.yaml
+          sed -i 's|<ISSUER>|${{ secrets.ISSUER }}|' values.yaml
+          sed -i 's|<ECR_IMAGE>|${{ secrets.ECR_IMAGE }}|' values.yaml
+          sed -i 's|<SWAGGER_USER>|${{ secrets.SWAGGER_USER }}|' values.yaml
+          sed -i 's|<SWAGGER_PASSWORD>|${{ secrets.SWAGGER_PASSWORD }}|' values.yaml
+          sed -i 's|<SEND_EVENT>|${{ secrets.SEND_EVENT }}|' values.yaml
+          sed -i 's|<TIP_FIRMWARE>|${{ secrets.TIP_FIRMWARE }}|' values.yaml
+          sed -i 's|<ORG_FOLDER>|${{ secrets.ORG_FOLDER }}|' values.yaml
+          sed -i 's|<BUCKET>|${{ secrets.BUCKET }}|' values.yaml
+          sed -i 's|<WEB_HOST>|${{ secrets.WEB_HOST }}|' values.yaml
+          sed -i 's|<KAFKA_GROUP_ID>|${{ secrets.KAFKA_GROUP_ID }}|' values.yaml
+          sed -i 's|<OM_BASE_URL>|${{ secrets.OM_BASE_URL }}|' values.yaml
+          sed -i 's|<CACHE_TYPE>|${{ secrets.CACHE_TYPE }}|' values.yaml
+          sed -i 's|<REDIS_URL>|${{ secrets.REDIS_URL }}|' values.yaml
+          sed -i 's|<INFRA_BASE_URL>|${{ secrets.INFRA_BASE_URL }}|' values.yaml
+          sed -i 's|<VENUE_BASE_URL>|${{ secrets.VENUE_BASE_URL }}|' values.yaml
+          sed -i 's|<TOKEN_SECRET_KEY>|${{ secrets.TOKEN_SECRET_KEY }}|' values.yaml
+          sed -i 's|<TIP_PROV>|${{ secrets.TIP_PROV }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY>|${{ secrets.TIP_GATEWAY }}|' values.yaml
+          sed -i 's|<DB_HOST_MASTER>|${{ secrets.DB_HOST_MASTER }}|' values.yaml
+          sed -i 's|<DB_PORT_MASTER>|${{ secrets.DB_PORT_MASTER }}|' values.yaml
+          sed -i 's|<DB_USER_MASTER>|${{ secrets.DB_USER_MASTER }}|' values.yaml
+          sed -i 's|<DB_PASSWORD_MASTER>|${{ secrets.DB_PASSWORD_MASTER }}|' values.yaml
+          sed -i 's|<DB_NAME_MASTER>|${{ secrets.DB_NAME_MASTER }}|' values.yaml
+          sed -i 's|<TIP_CERT>|${{ secrets.TIP_CERT }}|' values.yaml
+          sed -i 's|<TIP_CERT_TOKEN>|${{ secrets.TIP_CERT_TOKEN }}|' values.yaml
+          sed -i 's|<TIP_CERT_REDIRECT>|${{ secrets.TIP_CERT_REDIRECT }}|' values.yaml
+          sed -i 's|<PROD_CERT>|${{ secrets.PROD_CERT }}|' values.yaml
+          sed -i 's|<STAGE_CERT>|${{ secrets.STAGE_CERT }}|' values.yaml
+          sed -i 's|<TEST_CERT>|${{ secrets.TEST_CERT }}|' values.yaml
+          sed -i 's|<DEV_CERT>|${{ secrets.DEV_CERT }}|' values.yaml
+          sed -i 's|<TIP_CERT_PASSWORD>|${{ secrets.TIP_CERT_PASSWORD }}|' values.yaml
+          sed -i 's|<TIP_CERT_USERID>|${{ secrets.TIP_CERT_USERID }}|' values.yaml
+          sed -i 's|<TIP_CERT_AUTH>|${{ secrets.TIP_CERT_AUTH }}|' values.yaml
+          sed -i 's|<INFRA_FOLDER>|${{ secrets.INFRA_FOLDER }}|' values.yaml
+          sed -i 's|<AES_KEY>|${{ secrets.AES_KEY }}|' values.yaml
+          sed -i 's|<AES_IV>|${{ secrets.AES_IV }}|' values.yaml
+          sed -i 's|<MSK_CLUSTER_ARN>|${{ secrets.MSK_CLUSTER_ARN }}|' values.yaml
+          helm upgrade --install telemetry-service .
+          kubectl rollout restart deployments/telemetry-service-helm

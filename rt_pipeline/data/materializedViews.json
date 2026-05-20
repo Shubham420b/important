@@ -1,0 +1,27 @@
+{
+    "healthcheck_avg_2_hour":"CREATE MATERIALIZED VIEW health_avg_2_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '2 hour', timestamp) AS bucket,   AVG(memory) AS avg_memory, AVG(sanity) AS avg_sanity FROM device_healthchecks GROUP BY device_serial, bucket;",
+    "healthcheck_avg_4_hour":"CREATE MATERIALIZED VIEW health_avg_4_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '4 hour', timestamp) AS bucket,   AVG(memory) AS avg_memory, AVG(sanity) AS avg_sanity FROM device_healthchecks GROUP BY device_serial, bucket;",
+    "healthcheck_avg_1_day":"CREATE MATERIALIZED VIEW health_avg_1_day WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '1 day', timestamp) AS bucket,   AVG(memory) AS avg_memory, AVG(sanity) AS avg_sanity FROM device_healthchecks GROUP BY device_serial, bucket;",
+
+    "traffic_avg_2_hour":"CREATE MATERIALIZED VIEW traffic_avg_2_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '2 hour', timestamp) AS bucket,   AVG(rx_bytes) AS avg_rx_bytes, AVG(tx_bytes) AS avg_tx_bytes, AVG(rx_packets) AS avg_rx_packets, AVG(tx_packets) AS avg_tx_packets, case when (name like 'up%') then left(name,2) when (name like 'down%') then left(name,4) end as traffic_type FROM device_interfaces  GROUP BY device_serial, bucket, traffic_type;",
+    "traffic_avg_4_hour":"CREATE MATERIALIZED VIEW traffic_avg_4_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '4 hour', timestamp) AS bucket,   AVG(rx_bytes) AS avg_rx_bytes, AVG(tx_bytes) AS avg_tx_bytes, AVG(rx_packets) AS avg_rx_packets, AVG(tx_packets) AS avg_tx_packets, case when (name like 'up%') then left(name,2) when (name like 'down%') then left(name,4) end as traffic_type FROM device_interfaces  GROUP BY device_serial, bucket, traffic_type;",
+    "traffic_avg_1_day":"CREATE MATERIALIZED VIEW traffic_avg_1_day WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '1 day', timestamp) AS bucket,   AVG(rx_bytes) AS avg_rx_bytes, AVG(tx_bytes) AS avg_tx_bytes, AVG(rx_packets) AS avg_rx_packets, AVG(tx_packets) AS avg_tx_packets, case when (name like 'up%') then left(name,2) when (name like 'down%') then left(name,4) end as traffic_type FROM device_interfaces  GROUP BY device_serial, bucket, traffic_type;",
+
+    "userdevice_count_2_hour":"CREATE MATERIALIZED VIEW userdevice_count_2_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '2 hour', timestamp) AS bucket, count(distinct(mac)) as user_count FROM device_connected_clients where userdevice_status = 'connected' GROUP BY device_serial, bucket ;",
+    "userdevice_count_4_hour":"CREATE MATERIALIZED VIEW userdevice_count_4_hour WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '4 hour', timestamp) AS bucket, count(distinct(mac)) as user_count FROM device_connected_clients where userdevice_status = 'connected' GROUP BY device_serial, bucket ;",
+    "userdevice_count_1_day":"CREATE MATERIALIZED VIEW userdevice_count_1_day WITH (timescaledb.continuous) AS SELECT device_serial, time_bucket(INTERVAL '1 day', timestamp) AS bucket, count(distinct(mac)) as user_count FROM device_connected_clients where userdevice_status = 'connected' GROUP BY device_serial, bucket ;",
+
+    "healthcheck_avg_2_hour_compression": "ALTER MATERIALIZED VIEW health_avg_2_hour set (timescaledb.compress = true);",
+    "healthcheck_avg_4_hour_compression": "ALTER MATERIALIZED VIEW health_avg_4_hour set (timescaledb.compress = true);",
+    "healthcheck_avg_1_day_compression": "ALTER MATERIALIZED VIEW health_avg_1_day set (timescaledb.compress = true);",
+
+    "traffic_avg_2_hour_compression": "ALTER MATERIALIZED VIEW traffic_avg_2_hour set (timescaledb.compress = true);",
+    "traffic_avg_4_hour_compression": "ALTER MATERIALIZED VIEW traffic_avg_4_hour set (timescaledb.compress = true);",
+    "traffic_avg_1_day_compression": "ALTER MATERIALIZED VIEW traffic_avg_1_day set (timescaledb.compress = true);",
+    
+    "userdevice_count_2_hour_compression": "ALTER MATERIALIZED VIEW userdevice_count_2_hour set (timescaledb.compress = true);",
+    "userdevice_count_4_hour_compression": "ALTER MATERIALIZED VIEW userdevice_count_4_hour set (timescaledb.compress = true);",
+    "userdevice_count_1_day_compression": "ALTER MATERIALIZED VIEW userdevice_count_1_day set (timescaledb.compress = true);"
+
+
+}

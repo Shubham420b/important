@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  template:
+    metadata:
+      labels:
+       app: {{ .Chart.Name }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image }}:{{ .Values.tag }}"
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          ports:
+            - containerPort: 5005
+
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          env:
+            - name: AUDIENCE
+              value: {{ .Values.AUDIENCE }}
+            - name: DOMAIN
+              value: {{ .Values.DOMAIN }}
+            - name: CONNECTION_ID
+              value: {{ .Values.CONNECTION_ID }}
+            - name: DB_HOST
+              value: {{ .Values.DB_HOST }}
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: {{ .Values.DB_USER }}
+            - name: DB_PASSWORD
+              value: {{ .Values.DB_PASSWORD }}
+            - name: DB_NAME
+              value: {{ .Values.DB_NAME }}
+            - name: KAFKA
+              value: {{ .Values.KAFKA }}
+            - name: STAGGING
+              value: "true"
+            - name: TIP_USERID
+              value: {{ .Values.TIP_USERID }}
+            - name: TIP_PASSWORD
+              value: {{ .Values.TIP_PASSWORD }}
+            - name: TIP_AUTH_URL
+              value: {{ .Values.TIP_AUTH_URL }}
+            - name: REGION
+              value: {{ .Values.REGION }}
+            - name: ENABLED_HTTPS
+              value: "true"
+            - name: BASE_URL
+              value: {{ .Values.BASE_URL }}
+            - name: SQS_QUEUE_URL
+              value: {{ .Values.SQS_QUEUE_URL }}
+            - name: TIP_GATEWAY_URL_URL
+              value: {{ .Values.TIP_GATEWAY_URL_URL }}
+            - name: NODE_ENV
+              value: {{ .Values.NODE_ENV }}
+            - name: ORG_URL
+              value: {{ .Values.ORG_URL }}
+            - name: KAFKA_GROUP_ID
+              value: {{ .Values.KAFKA_GROUP_ID }}
+            - name: TIP_PROV_URL
+              value: {{ .Values.TIP_PROV_URL }}
+            - name: TIP_GATEWAY_URL
+              value: {{ .Values.TIP_GATEWAY_URL }}
+            - name: TIP_FIRMWARE
+              value: {{ .Values.TIP_FIRMWARE }}
+            - name: ISSUER
+              value: {{ .Values.ISSUER }}
+            - name: SWAGGER_USER
+              value: {{ .Values.SWAGGER_USER }}
+            - name: SWAGGER_PASSWORD
+              value: {{ .Values.SWAGGER_PASSWORD }}
+            - name: SMART_RETRY_TOKEN
+              value: {{ .Values.SMART_RETRY_TOKEN }}
+            - name: ORG_URL
+              value: {{ .Values.ORG_URL }}
+            - name: INFRA_URL
+              value: {{ .Values.INFRA_URL }}
+            - name: TOKEN_SECRET_KEY
+              value: {{ .Values.TOKEN_SECRET_KEY }}
+            - name: TIP_CONFIG_SCRIPT_ID
+              value: {{ .Values.TIP_CONFIG_SCRIPT_ID }}
+            - name: IPADD
+              value: {{ .Values.IPADD }}
+            - name: MSK_CLUSTER_ARN
+              value: {{ .Values.MSK_CLUSTER_ARN }}
+            - name: AES_KEY
+              value: {{ .Values.AES_KEY }}
+            - name: AES_IV
+              value: {{ .Values.AES_IV }}

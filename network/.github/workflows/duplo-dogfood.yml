@@ -1,0 +1,62 @@
+name: Duplo-dogfood Deploy Pipeline
+on:
+  # (Optional) Allows users to trigger the workflow manually from the GitHub UI
+  workflow_dispatch:
+  # Triggers the workflow on push to matching branches
+  push:
+    branches:
+      - dogfood
+    paths-ignore:
+      - "terraform/**"
+env:
+  SERVICE_NAME: network-service
+  DUPLO_HOST: ${{ vars.DUPLO_HOST }}
+  DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}
+  DUPLO_TENANT: ${{ vars.DUPLO_TENANT }}
+  AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+  AWS_REGION: ${{ vars.AWS_REGION }}
+permissions:
+      id-token: write
+      contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: dogfood
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v4.0.3
+        with:
+          role-to-assume: arn:aws:iam::${{ env.AWS_ACCOUNT_ID }}:role/shasta-github-actions
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      # Build and push the docker image
+      - name: Docker Build and Push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          file: ./Dockerfile
+          build-args: |
+            BASE_IMAGE=${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/node:16-slim
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+    # This part is important - it will be used by the deploy job
+    outputs:
+      image: "${{ steps.login-ecr.outputs.registry }}/${{ env.SERVICE_NAME }}:${{ github.sha }}"
+  deploy:
+    runs-on: self-hosted-dev-deploy
+    needs: [build]
+    environment: dogfood
+    steps:
+    - name: Duplo Setup
+      uses: duplocloud/actions@v0.0.11
+    - name: Update Service
+      uses: duplocloud/actions/update-service@v0.0.11
+      with:
+        service: ${{ env.SERVICE_NAME }}
+        image: ${{ needs.build.outputs.image }}

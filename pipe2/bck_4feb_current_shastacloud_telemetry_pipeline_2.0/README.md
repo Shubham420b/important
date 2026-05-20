@@ -1,0 +1,1 @@
+# shastacloud_telemetry_pipeline_2.0

@@ -1,0 +1,66 @@
+name: Staging pipeline
+
+on:
+  push:
+    branches: [ staging ]
+  pull_request:
+    branches: [ staging ]
+
+jobs:
+  build: # make sure build/ci work properly
+    runs-on: [staging]
+    environment: staging
+    steps:
+    - uses: actions/checkout@v1
+    - run: |
+        docker build -t organization-service .
+    - run: |
+        docker tag organization-service:latest 588354938798.dkr.ecr.us-west-2.amazonaws.com/stg-organization:latest
+    - name: aws login
+      uses: aws-actions/configure-aws-credentials@v1
+      with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+    - name: docker private registry login 
+      run: aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 588354938798.dkr.ecr.us-west-2.amazonaws.com
+    - name: push latest image to docker registry
+      run: docker push 588354938798.dkr.ecr.us-west-2.amazonaws.com/stg-organization:latest
+    - name: Apply deployment 
+      working-directory: helm
+      run: |
+          sed -i 's|<BASE_URL>|${{ secrets.BASE_URL }}|' values.yaml
+          sed -i 's|<BUCKET>|${{ secrets.BUCKET }}|' values.yaml
+          sed -i 's|<CONNECTION_ID>|${{ secrets.CONNECTION_ID }}|' values.yaml
+          sed -i 's|<DB_HOST>|${{ secrets.DB_HOST }}|' values.yaml
+          sed -i 's|<DB_NAME>|${{ secrets.DB_NAME }}|' values.yaml
+          sed -i 's|<DB_PASSWORD>|${{ secrets.DB_PASSWORD }}|' values.yaml
+          sed -i 's|<DB_USER>|${{ secrets.DB_USER }}|' values.yaml
+          sed -i 's|<EVENT_NAMESPACE>|${{ secrets.EVENT_NAMESPACE }}|' values.yaml
+          sed -i 's|<KAFKA>|${{ secrets.KAFKA }}|' values.yaml
+          sed -i 's|<MGMT_CLIENT_ID>|${{ secrets.MGMT_CLIENT_ID }}|' values.yaml
+          sed -i 's|<MGMT_CLIENT_SECRET>|${{ secrets.MGMT_CLIENT_SECRET }}|' values.yaml
+          sed -i 's|<ORG_FOLDER>|${{ secrets.ORG_FOLDER }}|' values.yaml
+          sed -i 's|<SEND_EVENT>|${{ secrets.SEND_EVENT }}|' values.yaml
+          sed -i 's|<SQS_QUEUE_URL>|${{ secrets.SQS_QUEUE_URL }}|' values.yaml
+          sed -i 's|<TIPAUTH>|${{ secrets.TIPAUTH }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY_URL>|${{ secrets.TIP_GATEWAY_URL }}|' values.yaml
+          sed -i 's|<TIP_PASSWORD>|${{ secrets.TIP_PASSWORD }}|' values.yaml
+          sed -i 's|<TIP_REST_API_BASEURL>|${{ secrets.TIP_REST_API_BASEURL }}|' values.yaml
+          sed -i 's|<TIP_USERID>|${{ secrets.TIP_USERID }}|' values.yaml
+          sed -i 's|<TOKEN_KEY>|${{ secrets.TOKEN_KEY }}|' values.yaml
+          sed -i 's|<USER_PASSWORD>|${{ secrets.USER_PASSWORD }}|' values.yaml
+          sed -i 's|<AWS_REGION>|${{ secrets.AWS_REGION }}|' values.yaml
+          sed -i 's|<AUDIENCE>|${{ secrets.AUDIENCE }}|' values.yaml
+          sed -i 's|<DOMAIN>|${{ secrets.DOMAIN }}|' values.yaml
+          sed -i 's|<CONNECTION>|${{ secrets.CONNECTION }}|' values.yaml
+          sed -i 's|<REGION>|${{ secrets.REGION }}|' values.yaml
+          sed -i 's|<SSL_CERT>|${{ secrets.SSL_CERT }}|' values.yaml
+          sed -i 's|<NODE_ENV>|${{ secrets.NODE_ENV }}|' values.yaml
+          sed -i 's|<WEB_HOST>|${{ secrets.WEB_HOST }}|' values.yaml
+          sed -i 's|<ECR_IMAGE>|${{ secrets.ECR_IMAGE }}|' values.yaml
+          sed -i 's|<SWAGGER_USER>|${{ secrets.SWAGGER_USER }}|' values.yaml
+          sed -i 's|<SWAGGER_PASSWORD>|${{ secrets.SWAGGER_PASSWORD }}|' values.yaml
+          sed -i 's|<IDENTITY_FOLDER>|${{ secrets.IDENTITY_FOLDER }}|' values.yaml
+          helm upgrade --install org-service .
+          kubectl rollout restart deployments/dev-organization-service

@@ -1,0 +1,23 @@
+name: Duplo-DEV02 Config Pipeline
+on:
+  # (Optional) Allows users to trigger the workflow manually from the GitHub UI
+  workflow_dispatch:
+  # Triggers the workflow on push to matching branches
+  push:
+    branches:
+      - duplo-dev
+    paths:
+      - "terraform/**"
+jobs:
+  config-dev02:
+    uses: shasta-cloud/shared-github-actions/.github/workflows/duplo-service-config.yml@main
+    with:
+      runner_label: self-hosted-dev02-deploy
+      service: telemetry-pipeline-service
+      environment: dev02
+      duplo_host: ${{ vars.DUPLO_HOST_NONPROD }}
+      duplo_tenant_name: dev02-shasta
+    secrets:
+      DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}
+      SHASTA_CONTENT_APP_ID: ${{ secrets.SHASTA_CONTENT_APP_ID }}
+      SHASTA_CONTENT_APP_PRIVATE_KEY: ${{ secrets.SHASTA_CONTENT_APP_PRIVATE_KEY }}

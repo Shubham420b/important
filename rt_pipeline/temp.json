@@ -1,0 +1,287 @@
+{
+    "statistics": [
+        {
+            "infraItemId": 1,
+            "infraName": "Switch-1",
+            "infraCategory": 2,
+            "status": "connected",
+            "criticalAlarms": 3,
+            "majorAlarms": 5,
+            "minorAlarms": 2,
+            "key": "Ethernet0",
+            "portStatus": "Connected",
+            "speed": 1000,
+            "duplex": "full",
+            "name": null,
+            "portNumber": 1,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": true,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                }
+            ],
+            "errors": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                }
+            ],
+            "devices": {
+                "mac": "A8:27:C8:8A:99:20",
+                "port": "Ethernet0",
+                "capability": [
+                    "Bridge"
+                ],
+                "description": "ECS2100-28PP-TIPC ",
+                "management-ips": [
+                    "192.168.6.151"
+                ],
+                "lldp-remote-port-info": {
+                    "lldp-remote-ttl": 120,
+                    "lldp-remote-port-id": "A8:27:C8:8A:99:22",
+                    "lldp-remote-sys-capab": [
+                        "Bridge"
+                    ],
+                    "lldp-remote-sys-descr": "ECS2100-28PP-TIPC ",
+                    "lldp-remote-port-descr": "Ethernet Port on unit 1, port 2",
+                    "lldp-remote-port-id-type": "MAC Address",
+                    "lldp-remote-port-max-mtu": 1522,
+                    "lldp-remote-port-vlan-id": 1,
+                    "lldp-remote-enabled-capab": [
+                        "Bridge"
+                    ],
+                    "lldp-remote-port-lag-info": {
+                        "lldp-remote-port-lag-enabled": false,
+                        "lldp-remote-port-lag-port-id": 0,
+                        "lldp-remote-port-lag-support": true
+                    },
+                    "lldp-remote-port-power-info": {
+                        "lldp-remote-port-power-class": "PSE",
+                        "lldp-remote-port-power-mdi-enabled": true,
+                        "lldp-remote-port-power-mdi-support": true,
+                        "lldp-remote-port-power-pair-control": false,
+                        "lldp-remote-port-power-classification": "Class 0"
+                    },
+                    "lldp-remote-port-protocol-id": "00:27:42:42:03:00:00:02,88:09:01,88:8E",
+                    "lldp-remote-port-mgmt-address": "192.168.6.151",
+                    "lldp-remote-port-mac-phy-status": {
+                        "lldp-remote-port-mau-type": 30,
+                        "lldp-remote-port-aneg-suport": true,
+                        "lldp-remote-port-aneg-enabled": true,
+                        "lldp-remote-port-aneg-advertised-cap": "6C01"
+                    }
+                }
+            },
+            "downstream": {}
+        },
+        {
+            "infraItemId": 1,
+            "infraName": "Switch-1",
+            "infraCategory": 2,
+            "status": "connected",
+            "criticalAlarms": 3,
+            "majorAlarms": 5,
+            "minorAlarms": 2,
+            "key": "Ethernet1",
+            "portStatus": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 2,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "devices": {},
+            "downstream": {}
+        },
+        {
+            "infraItemId": 2,
+            "infraName": "Switch-2",
+            "infraCategory": 2,
+            "status": "connected",
+            "criticalAlarms": 6,
+            "majorAlarms": 1,
+            "minorAlarms": 1,
+            "key": "Ethernet0",
+            "portStatus": "Disconnected",
+            "speed": null,
+            "duplex": null,
+            "name": null,
+            "portNumber": 3,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 0,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [],
+            "errors": [],
+            "devices": {},
+            "downstream": {}
+        },
+        {
+            "infraItemId": 2,
+            "infraName": "Switch-2",
+            "infraCategory": 2,
+            "status": "connected",
+            "criticalAlarms": 6,
+            "majorAlarms": 1,
+            "minorAlarms": 1,
+            "key": "Ethernet1",
+            "portStatus": "Connected",
+            "speed": 1000,
+            "duplex": "full",
+            "name": null,
+            "portNumber": 4,
+            "nativeVLAN": 1,
+            "trunkVLAN": null,
+            "isUplinkPort": false,
+            "poe": 5344.44,
+            "txPackets": 0,
+            "rxPackets": 0,
+            "txRate": 0,
+            "rxRate": 0,
+            "traffic": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_bytes": 0,
+                    "rx_bytes": 0
+                }
+            ],
+            "errors": [
+                {
+                    "label": "2025-10-17T09:05:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:10:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:15:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:20:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:25:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                },
+                {
+                    "label": "2025-10-17T09:30:00.000Z",
+                    "tx_error": 0,
+                    "rx_error": 0
+                }
+            ],
+            "devices": {},
+            "downstream": {}
+        }
+    ],
+    "count": {
+        "All": 10,
+        "Connected": 3,
+        "POE": 2,
+        "Errors": 0
+    }
+}

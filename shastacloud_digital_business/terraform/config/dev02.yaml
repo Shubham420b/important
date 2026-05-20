@@ -1,0 +1,17 @@
+replicas: 2
+PodAnnotations:
+  instrumentation.opentelemetry.io/inject-nodejs: duploservices-otel-dev02/otel-instrumentation
+PodLabels:
+  skip_instrument: beyla
+EnvFrom:
+  - SecretRef:
+      Name: digitalbusiness-service-tf
+  - SecretRef:
+      Name: digitalbusiness-service-external
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 100m
+  limits:
+    memory: 200Mi
+    cpu: 150m

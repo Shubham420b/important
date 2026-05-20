@@ -1,0 +1,64 @@
+{
+   "Brand": "Edgecore",
+   "sourceIdentifierKey": "device_serial",
+   "schemaDefinition": [
+      {
+         "topic": [
+            "healthcheck"
+         ],
+         "type": "kpi",
+         "schema": [
+            {
+               "entity": "device_healthchecks",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "sanity",
+                     "dataType": "INT",
+                     "columnName": "sanity",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "memory",
+                     "dataType": "INT",
+                     "columnName": "memory",
+                     "columnConstraints": ""
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

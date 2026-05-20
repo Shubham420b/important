@@ -1,0 +1,68 @@
+name: Staging pipeline new cluster
+
+on:
+  push:
+    branches: [ staging ]
+  pull_request:
+    branches: [ staging ]
+
+jobs:
+  build: # make sure build/ci work properly
+    runs-on: [staging]
+    environment: staging
+    steps:
+    - uses: actions/checkout@v1
+    - run: |
+        docker build -t network-service .
+    - run: |
+        docker tag network-service:latest 588354938798.dkr.ecr.us-west-2.amazonaws.com/stg-network:latest
+    - name: aws login
+      uses: aws-actions/configure-aws-credentials@v1
+      with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+    - name: docker private registry login
+      run: aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 588354938798.dkr.ecr.us-west-2.amazonaws.com
+    - name: push latest image to docker registry
+      run: docker push 588354938798.dkr.ecr.us-west-2.amazonaws.com/stg-network:latest
+    - name: Apply deployment
+      working-directory: helm
+      run: |
+          sed -i 's|<AUDIENCE>|${{ secrets.AUDIENCE }}|' values.yaml
+          sed -i 's|<DOMAIN>|${{ secrets.DOMAIN }}|' values.yaml
+          sed -i 's|<DB_HOST>|${{ secrets.DB_HOST }}|' values.yaml
+          sed -i 's|<DB_NAME>|${{ secrets.DB_NAME }}|' values.yaml
+          sed -i 's|<DB_PASSWORD>|${{ secrets.DB_PASSWORD }}|' values.yaml
+          sed -i 's|<DB_USER>|${{ secrets.DB_USER }}|' values.yaml
+          sed -i 's|<KAFKA>|${{ secrets.KAFKA }}|' values.yaml
+          sed -i 's|<TIP_USERID>|${{ secrets.TIP_USERID }}|' values.yaml
+          sed -i 's|<TIP_PASSWORD>|${{ secrets.TIP_PASSWORD }}|' values.yaml
+          sed -i 's|<TIP_AUTH_URL>|${{ secrets.TIP_AUTH_URL }}|' values.yaml
+          sed -i 's|<REGION>|${{ secrets.REGION }}|' values.yaml
+          sed -i 's|<BASE_URL>|${{ secrets.BASE_URL }}|' values.yaml
+          sed -i 's|<SQS_QUEUE_URL>|${{ secrets.SQS_QUEUE_URL }}|' values.yaml
+          sed -i 's|<CONNECTION_ID>|${{ secrets.CONNECTION_ID }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY_URL_URL>|${{ secrets.TIP_GATEWAY_URL_URL }}|' values.yaml
+          sed -i 's|<NODE_ENV>|${{ secrets.NODE_ENV }}|' values.yaml
+          sed -i 's|<ORG_URL>|${{ secrets.ORG_URL }}|' values.yaml
+          sed -i 's|<TIP_PROV_URL>|${{ secrets.TIP_PROV_URL }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY_URL>|${{ secrets.TIP_GATEWAY_URL }}|' values.yaml
+          sed -i 's|<KAFKA_GROUP_ID>|${{ secrets.KAFKA_GROUP_ID }}|' values.yaml
+          sed -i 's|<TIP_FIRMWARE>|${{ secrets.TIP_FIRMWARE }}|' values.yaml
+          sed -i 's|<ISSUER>|${{ secrets.ISSUER }}|' values.yaml
+          sed -i 's|<AWS_REGION>|${{ secrets.AWS_REGION }}|' values.yaml
+          sed -i 's|<SSL_CERT>|${{ secrets.SSL_CERT }}|' values.yaml
+          sed -i 's|<ISSUER>|${{ secrets.ISSUER }}|' values.yaml
+          sed -i 's|<ECR_IMAGE>|${{ secrets.ECR_IMAGE }}|' values.yaml
+          sed -i 's|<KAFKA_GROUP_ID>|${{ secrets.KAFKA_GROUP_ID }}|' values.yaml
+          sed -i 's|<SWAGGER_USER>|${{ secrets.SWAGGER_USER }}|' values.yaml
+          sed -i 's|<SWAGGER_PASSWORD>|${{ secrets.SWAGGER_PASSWORD }}|' values.yaml
+          sed -i 's|<SMART_RETRY_TOKEN>|${{ secrets.SMART_RETRY_TOKEN }}|' values.yaml
+          sed -i 's|<VENUE_BASE_URL>|${{ secrets.VENUE_BASE_URL }}|' values.yaml
+          sed -i 's|<INFRA_BASE_URL>|${{ secrets.INFRA_BASE_URL }}|' values.yaml
+          sed -i 's|<TOKEN_SECRET_KEY>|${{ secrets.TOKEN_SECRET_KEY }}|' values.yaml
+          sed -i 's|<TIP_CONFIG_SCRIPT_ID>|${{ secrets.TIP_CONFIG_SCRIPT_ID }}|' values.yaml
+          sed -i 's|<IPADD>|${{ secrets.IPADD }}|' values.yaml
+          helm upgrade --install network-service .
+          kubectl rollout restart deployments/network-service-helm

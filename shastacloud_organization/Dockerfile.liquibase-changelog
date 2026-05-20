@@ -1,0 +1,5 @@
+FROM busybox:latest
+
+LABEL Description="Organization service Liquibase Changelog Data"
+
+COPY db/changelog /changelog

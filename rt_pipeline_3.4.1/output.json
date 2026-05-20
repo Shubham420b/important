@@ -1,0 +1,1263 @@
+{
+  "jsonrpc": "2.0",
+  "method": "state",
+  "params": {
+    "serial": "903cb3bb26e7",
+    "state": {
+      "aaa-stats": [],
+      "cloud-header": {
+        "shasta-infra": 22206,
+        "shasta-infra-category": 1,
+        "shasta-org": 12486,
+        "shasta-venue": 24756
+      },
+      "healthcheck": {
+        "data": {
+          "unit": {
+            "memory": 23
+          }
+        },
+        "sanity": 100
+      },
+      "interfaces": [
+        {
+          "clients": [
+            {
+              "ipv4_addresses": [
+                "192.168.24.14"
+              ],
+              "ipv6_addresses": [
+                "fe80:0:0:0:1888:22ff:fec3:1dce"
+              ],
+              "last_seen": 0,
+              "mac": "1a:88:22:c3:1d:ce",
+              "ports": [
+                "unknown"
+              ]
+            },
+            {
+              "ipv4_addresses": [
+                "192.168.24.1"
+              ],
+              "last_seen": 0,
+              "mac": "90:3c:b3:b1:6e:34",
+              "ports": [
+                "WAN"
+              ]
+            }
+          ],
+          "counters": {
+            "collisions": 0,
+            "multicast": 40,
+            "rx_bytes": 453600,
+            "rx_dropped": 0,
+            "rx_errors": 0,
+            "rx_packets": 1529,
+            "tx_bytes": 0,
+            "tx_dropped": 0,
+            "tx_errors": 0,
+            "tx_packets": 0
+          },
+          "delta_counters": {
+            "rx_bytes": 125194,
+            "rx_packets": 197
+          },
+          "dns_servers": [
+            "192.168.24.1"
+          ],
+          "ipv4": {
+            "addresses": [
+              "192.168.24.107/24"
+            ],
+            "dhcp_server": "192.168.24.1",
+            "leasetime": 86400
+          },
+          "location": "/interfaces/0",
+          "name": "up0v0",
+          "ssids": [
+            {
+              "band": "5G",
+              "bssid": "90:3c:b3:bb:26:eb",
+              "cloud-id": "22759",
+              "counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 49180,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_packets": 476
+              },
+              "delta_counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 2098,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_failed": 0,
+                "tx_packets": 18,
+                "tx_retries": 0
+              },
+              "frequency": [
+                5785,
+                5795
+              ],
+              "iface": "wlan0",
+              "location": "/interfaces/0/ssids/0",
+              "mode": "ap",
+              "phy": "platform/soc/c000000.wifi",
+              "radio": {
+                "$ref": "#/radios/0"
+              },
+              "ssid": "PSK-Test-Network",
+              "vlan_ifaces_delta": []
+            },
+            {
+              "associations": [
+                {
+                  "ack_signal": -49,
+                  "ack_signal_avg": -48,
+                  "bssid": "92:3c:b3:bb:26:eb",
+                  "connected": 153,
+                  "delta_counters": {
+                    "rx_bytes": 32542,
+                    "rx_packets": 159,
+                    "tx_bytes": 122203,
+                    "tx_failed": 0,
+                    "tx_packets": 170,
+                    "tx_retries": 0
+                  },
+                  "hostname": "",
+                  "inactive": 7,
+                  "ipaddr_v4": "192.168.24.14",
+                  "rssi": -46,
+                  "rx_bytes": 187606,
+                  "rx_duration": 0,
+                  "rx_packets": 761,
+                  "rx_rate": {
+                    "bitrate": 344100,
+                    "chwidth": 40,
+                    "he": true,
+                    "he_dcm": 0,
+                    "he_gi": 0,
+                    "mcs": 7,
+                    "nss": 2
+                  },
+                  "station": "1a:88:22:c3:1d:ce",
+                  "tx_bytes": 352845,
+                  "tx_duration": 91404,
+                  "tx_failed": 12,
+                  "tx_packets": 715,
+                  "tx_rate": {
+                    "bitrate": 573500,
+                    "chwidth": 40,
+                    "he": true,
+                    "he_dcm": 0,
+                    "he_gi": 0,
+                    "mcs": 11,
+                    "nss": 2
+                  },
+                  "tx_retries": 0
+                }
+              ],
+              "band": "5G",
+              "bssid": "92:3c:b3:bb:26:eb",
+              "cloud-id": "28054",
+              "counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 185168,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 729,
+                "tx_bytes": 400783,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_packets": 1184
+              },
+              "delta_counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 32457,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 158,
+                "tx_bytes": 124241,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_failed": 0,
+                "tx_packets": 187,
+                "tx_retries": 0
+              },
+              "frequency": [
+                5785,
+                5795
+              ],
+              "iface": "wlan0-1",
+              "location": "/interfaces/0/ssids/1",
+              "mode": "ap",
+              "phy": "platform/soc/c000000.wifi",
+              "radio": {
+                "$ref": "#/radios/0"
+              },
+              "ssid": "open",
+              "vlan_ifaces_delta": []
+            },
+            {
+              "band": "2G",
+              "bssid": "90:3c:b3:bb:26:ea",
+              "cloud-id": "22759",
+              "counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 48406,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_packets": 466
+              },
+              "delta_counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 2098,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_failed": 0,
+                "tx_packets": 18,
+                "tx_retries": 0
+              },
+              "frequency": [
+                2462
+              ],
+              "iface": "wlan1",
+              "location": "/interfaces/0/ssids/0",
+              "mode": "ap",
+              "phy": "platform/soc/c000000.wifi+1",
+              "radio": {
+                "$ref": "#/radios/1"
+              },
+              "ssid": "PSK-Test-Network",
+              "vlan_ifaces_delta": []
+            },
+            {
+              "band": "2G",
+              "bssid": "92:3c:b3:bb:26:ea",
+              "cloud-id": "28054",
+              "counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 47902,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_packets": 460
+              },
+              "delta_counters": {
+                "collisions": 0,
+                "multicast": 0,
+                "rx_bytes": 0,
+                "rx_dropped": 0,
+                "rx_errors": 0,
+                "rx_packets": 0,
+                "tx_bytes": 2098,
+                "tx_dropped": 0,
+                "tx_errors": 0,
+                "tx_failed": 0,
+                "tx_packets": 18,
+                "tx_retries": 0
+              },
+              "frequency": [
+                2462
+              ],
+              "iface": "wlan1-1",
+              "location": "/interfaces/0/ssids/1",
+              "mode": "ap",
+              "phy": "platform/soc/c000000.wifi+1",
+              "radio": {
+                "$ref": "#/radios/1"
+              },
+              "ssid": "open",
+              "vlan_ifaces_delta": []
+            }
+          ],
+          "uptime": 1663
+        }
+      ],
+      "link-state": {
+        "downstream": {
+          "LAN1": {
+            "carrier": 0,
+            "counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_packets": 0
+            },
+            "delta_counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_failed": 0,
+              "tx_packets": 0,
+              "tx_retries": 0
+            }
+          },
+          "LAN2": {
+            "carrier": 0,
+            "counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_packets": 0
+            },
+            "delta_counters": {
+              "collisions": 0,
+              "multicast": 0,
+              "rx_bytes": 0,
+              "rx_dropped": 0,
+              "rx_errors": 0,
+              "rx_packets": 0,
+              "tx_bytes": 0,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_failed": 0,
+              "tx_packets": 0,
+              "tx_retries": 0
+            }
+          }
+        },
+        "upstream": {
+          "WAN": {
+            "carrier": 1,
+            "counters": {
+              "collisions": 0,
+              "multicast": 110,
+              "rx_bytes": 545816,
+              "rx_dropped": 82,
+              "rx_errors": 0,
+              "rx_packets": 1867,
+              "tx_bytes": 371510,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_packets": 1470
+            },
+            "delta_counters": {
+              "collisions": 0,
+              "multicast": 3,
+              "rx_bytes": 128262,
+              "rx_dropped": 2,
+              "rx_errors": 0,
+              "rx_packets": 207,
+              "tx_bytes": 40196,
+              "tx_dropped": 0,
+              "tx_errors": 0,
+              "tx_failed": 0,
+              "tx_packets": 178,
+              "tx_retries": 0
+            },
+            "duplex": "full",
+            "speed": 1000
+          }
+        }
+      },
+      "lldp-peers": {
+        "downstream": {},
+        "upstream": {
+          "WAN": [
+            {
+              "capability": [
+                "Bridge",
+                "Router",
+                "Wlan"
+              ],
+              "description": "uCentral",
+              "mac": "90:3c:b3:b1:6e:33",
+              "management_ips": [
+                "192.168.24.1",
+                "fe80::9823:56ff:fe4c:a95d"
+              ]
+            }
+          ]
+        }
+      },
+      "radios": [
+        {
+          "band": [
+            "5G"
+          ],
+          "channel": 157,
+          "channel_width": 40,
+          "channels": [
+            157,
+            159
+          ],
+          "frequency": [
+            5785,
+            5795
+          ],
+          "neighbors": {
+            "6G_Network_WIFI-7": [
+              {
+                "bssid": "02:b6:be:13:9d:0b",
+                "channel": 44,
+                "in_network": false,
+                "last_seen_secs_ago": 558,
+                "rssi": -26
+              },
+              {
+                "bssid": "e6:01:a6:80:7e:1a",
+                "channel": 149,
+                "in_network": false,
+                "last_seen_secs_ago": 313,
+                "rssi": -66
+              },
+              {
+                "bssid": "d2:ba:ba:a1:79:eb",
+                "channel": 157,
+                "in_network": false,
+                "last_seen_secs_ago": 258,
+                "rssi": -17
+              },
+              {
+                "bssid": "06:e0:fc:d7:9f:5b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 33,
+                "rssi": -21
+              }
+            ],
+            "AP Uplink Network": [
+              {
+                "bssid": "e4:9d:73:1c:0b:d6",
+                "channel": 149,
+                "in_network": false,
+                "last_seen_secs_ago": 308,
+                "rssi": -4
+              }
+            ],
+            "CGW-Guest-GNT-ENTAAA-WPA2": [
+              {
+                "bssid": "04:b6:be:13:9d:0b",
+                "channel": 44,
+                "in_network": false,
+                "last_seen_secs_ago": 78,
+                "rssi": -28
+              },
+              {
+                "bssid": "e0:01:a6:80:7e:1a",
+                "channel": 149,
+                "in_network": false,
+                "last_seen_secs_ago": 68,
+                "rssi": -15
+              },
+              {
+                "bssid": "d4:ba:ba:a1:79:eb",
+                "channel": 157,
+                "in_network": false,
+                "last_seen_secs_ago": 278,
+                "rssi": -17
+              }
+            ],
+            "CGW-Guest-GNT-MPSKAAA-WPA2": [
+              {
+                "bssid": "06:b6:be:13:9d:0b",
+                "channel": 44,
+                "in_network": false,
+                "last_seen_secs_ago": 318,
+                "rssi": -28
+              },
+              {
+                "bssid": "e2:01:a6:80:7e:1a",
+                "channel": 149,
+                "in_network": false,
+                "last_seen_secs_ago": 228,
+                "rssi": -15
+              },
+              {
+                "bssid": "d6:ba:ba:a1:79:eb",
+                "channel": 157,
+                "in_network": false,
+                "last_seen_secs_ago": 3,
+                "rssi": -16
+              }
+            ],
+            "CGW-Guest-GNT-PSK-WPA2": [
+              {
+                "bssid": "0e:e0:fc:d7:9f:5b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 33,
+                "rssi": -20
+              }
+            ],
+            "CGW-Guest-GNT-PUBLIC-PA2": [
+              {
+                "bssid": "0a:e0:fc:d7:9f:5b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 33,
+                "rssi": -21
+              }
+            ],
+            "DP-5G": [
+              {
+                "bssid": "b4:a7:c6:cf:ef:85",
+                "channel": 44,
+                "in_network": false,
+                "last_seen_secs_ago": 318,
+                "rssi": -73
+              }
+            ],
+            "Fabric Network": [
+              {
+                "bssid": "e6:9d:73:1c:0b:d6",
+                "channel": 149,
+                "in_network": false,
+                "last_seen_secs_ago": 28,
+                "rssi": -4
+              }
+            ],
+            "Ratelimit-PSK": [
+              {
+                "bssid": "0c:e0:fc:d7:9f:5b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 33,
+                "rssi": -18
+              }
+            ],
+            "Sravan": [
+              {
+                "bssid": "ba:83:94:c6:f3:94",
+                "channel": 44,
+                "in_network": false,
+                "last_seen_secs_ago": 438,
+                "rssi": -28
+              }
+            ],
+            "null": [
+              {
+                "bssid": "6e:07:f8:9f:03:6b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 288,
+                "rssi": -81
+              },
+              {
+                "bssid": "6a:07:f8:9f:03:6b",
+                "channel": 36,
+                "in_network": false,
+                "last_seen_secs_ago": 288,
+                "rssi": -80
+              }
+            ]
+          },
+          "neighbors_overflow": false,
+          "phy": "platform/soc/c000000.wifi",
+          "survey": [
+            {
+              "active_ms": 21.0,
+              "airtime_pct": 6.220292,
+              "busy_ms": 0.5,
+              "busy_pct": 2.380952,
+              "channel": 48,
+              "long_report": {
+                "active_ms": 21.722222,
+                "airtime_pct": 6.185612,
+                "busy_ms": 1.233333,
+                "busy_pct": 5.677749,
+                "noise": -95.566667,
+                "samples": 20
+              },
+              "noise": -96.0,
+              "on_chan": false,
+              "samples": 2
+            },
+            {
+              "active_ms": 4581.916667,
+              "airtime_pct": 5.689765,
+              "busy_ms": 327.666667,
+              "busy_pct": 7.151301,
+              "busy_rx_ms": 1.818182,
+              "busy_transmit_pct": 0.920304,
+              "busy_tx_ms": 44.181818,
+              "channel": 157,
+              "last_on_chan_secs_ago": 3,
+              "long_report": {
+                "active_ms": 4846.45101,
+                "airtime_pct": 5.54291,
+                "busy_ms": 286.755556,
+                "busy_pct": 5.916815,
+                "busy_rx_ms": 0.55469,
+                "busy_transmit_pct": 0.864054,
+                "busy_tx_ms": 43.871573,
+                "noise": -102.966667,
+                "samples": 189
+              },
+              "noise": -103.0,
+              "on_chan": true,
+              "samples": 12
+            },
+            {
+              "active_ms": 26.0,
+              "airtime_pct": 9.465779,
+              "busy_ms": 0.5,
+              "busy_pct": 1.923077,
+              "channel": 149,
+              "long_report": {
+                "active_ms": 22.966667,
+                "airtime_pct": 11.954643,
+                "busy_ms": 1.666667,
+                "busy_pct": 7.256894,
+                "noise": -94.088889,
+                "samples": 25
+              },
+              "noise": -94.0,
+              "on_chan": false,
+              "samples": 2
+            },
+            {
+              "active_ms": 22.0,
+              "airtime_pct": 4.386014,
+              "busy_ms": 1.0,
+              "busy_pct": 4.545455,
+              "channel": 153,
+              "long_report": {
+                "active_ms": 22.744444,
+                "airtime_pct": 4.668058,
+                "busy_ms": 0.333333,
+                "busy_pct": 1.465559,
+                "noise": -95.511111,
+                "samples": 19
+              },
+              "noise": -95.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 22.0,
+              "airtime_pct": 6.735807,
+              "busy_ms": 0.0,
+              "busy_pct": 0,
+              "channel": 161,
+              "long_report": {
+                "active_ms": 23.133333,
+                "airtime_pct": 6.324982,
+                "busy_ms": 0.666667,
+                "busy_pct": 2.881844,
+                "noise": -93.533333,
+                "samples": 17
+              },
+              "noise": -94.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 19.0,
+              "airtime_pct": 18.516729,
+              "busy_ms": 3.0,
+              "busy_pct": 15.789474,
+              "channel": 36,
+              "long_report": {
+                "active_ms": 23.3,
+                "airtime_pct": 17.496295,
+                "busy_ms": 4.066667,
+                "busy_pct": 17.453505,
+                "noise": -94.633333,
+                "samples": 22
+              },
+              "noise": -95.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 22.0,
+              "airtime_pct": 0.660935,
+              "busy_ms": 0.0,
+              "busy_pct": 0,
+              "channel": 165,
+              "long_report": {
+                "active_ms": 19.766667,
+                "airtime_pct": 0.668605,
+                "busy_ms": 0.0,
+                "busy_pct": 0,
+                "noise": -89.6,
+                "samples": 17
+              },
+              "noise": -96.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 18.0,
+              "airtime_pct": 5.108114,
+              "busy_ms": 0.0,
+              "busy_pct": 0,
+              "channel": 44,
+              "long_report": {
+                "active_ms": 22.3,
+                "airtime_pct": 6.325436,
+                "busy_ms": 1.233333,
+                "busy_pct": 5.530643,
+                "noise": -96.9,
+                "samples": 25
+              },
+              "noise": -97.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 22.0,
+              "airtime_pct": 7.469136,
+              "busy_ms": 0.0,
+              "busy_pct": 0,
+              "channel": 40,
+              "long_report": {
+                "active_ms": 21.144444,
+                "airtime_pct": 6.8416,
+                "busy_ms": 1.233333,
+                "busy_pct": 5.832895,
+                "noise": -97.066667,
+                "samples": 20
+              },
+              "noise": -98.0,
+              "on_chan": false,
+              "samples": 1
+            }
+          ],
+          "tx_power": 26
+        },
+        {
+          "band": [
+            "2G"
+          ],
+          "channel": 11,
+          "channel_width": 20,
+          "channels": [
+            11
+          ],
+          "frequency": [
+            2462
+          ],
+          "neighbors": {
+            "6G_Network_WIFI-7": [
+              {
+                "bssid": "06:e0:fc:d7:9f:5a",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 48,
+                "rssi": -18
+              },
+              {
+                "bssid": "02:b6:be:13:9d:0c",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 13,
+                "rssi": -21
+              },
+              {
+                "bssid": "d2:ba:ba:a1:79:ea",
+                "channel": 11,
+                "in_network": false,
+                "last_seen_secs_ago": 38,
+                "rssi": -24
+              },
+              {
+                "bssid": "e6:01:a6:80:7e:1b",
+                "channel": 1,
+                "in_network": false,
+                "last_seen_secs_ago": 88,
+                "rssi": -25
+              }
+            ],
+            "ACT-ai_109759081676": [
+              {
+                "bssid": "bc:07:1d:99:32:a0",
+                "channel": 9,
+                "in_network": false,
+                "last_seen_secs_ago": 1160,
+                "rssi": -82
+              }
+            ],
+            "AP Uplink Network": [
+              {
+                "bssid": "e4:9d:73:1c:0b:d5",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 48,
+                "rssi": -35
+              }
+            ],
+            "Airtel_raga_0166": [
+              {
+                "bssid": "58:07:f8:9f:03:6a",
+                "channel": 11,
+                "in_network": false,
+                "last_seen_secs_ago": 128,
+                "rssi": -67
+              }
+            ],
+            "Anithasreenivas": [
+              {
+                "bssid": "8c:a3:99:e0:75:8e",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 198,
+                "rssi": -75
+              }
+            ],
+            "CGW-Guest-GNT-ENTAAA-WPA2": [
+              {
+                "bssid": "04:b6:be:13:9d:0c",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 78,
+                "rssi": -22
+              },
+              {
+                "bssid": "d4:ba:ba:a1:79:ea",
+                "channel": 11,
+                "in_network": false,
+                "last_seen_secs_ago": 8,
+                "rssi": -18
+              },
+              {
+                "bssid": "e0:01:a6:80:7e:1b",
+                "channel": 1,
+                "in_network": false,
+                "last_seen_secs_ago": 178,
+                "rssi": -24
+              }
+            ],
+            "CGW-Guest-GNT-MPSKAAA-WPA2": [
+              {
+                "bssid": "06:b6:be:13:9d:0c",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 18,
+                "rssi": -20
+              },
+              {
+                "bssid": "d6:ba:ba:a1:79:ea",
+                "channel": 11,
+                "in_network": false,
+                "last_seen_secs_ago": 3,
+                "rssi": -19
+              },
+              {
+                "bssid": "e2:01:a6:80:7e:1b",
+                "channel": 1,
+                "in_network": false,
+                "last_seen_secs_ago": 23,
+                "rssi": -24
+              }
+            ],
+            "CGW-Guest-GNT-PSK-WPA2": [
+              {
+                "bssid": "0e:e0:fc:d7:9f:5a",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 48,
+                "rssi": -16
+              }
+            ],
+            "CGW-Guest-GNT-PUBLIC-PA2": [
+              {
+                "bssid": "0a:e0:fc:d7:9f:5a",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 48,
+                "rssi": -19
+              }
+            ],
+            "DIRECT-CN-SW-22AE NF": [
+              {
+                "bssid": "1e:ea:63:27:c0:81",
+                "channel": 2,
+                "in_network": false,
+                "last_seen_secs_ago": 73,
+                "rssi": -79
+              }
+            ],
+            "DP": [
+              {
+                "bssid": "b4:a7:c6:cf:ef:84",
+                "channel": 2,
+                "in_network": false,
+                "last_seen_secs_ago": 553,
+                "rssi": -65
+              }
+            ],
+            "Devarapalli 2.4": [
+              {
+                "bssid": "8c:c7:c3:d1:10:f7",
+                "channel": 1,
+                "in_network": false,
+                "last_seen_secs_ago": 268,
+                "rssi": -79
+              }
+            ],
+            "Fabric Network": [
+              {
+                "bssid": "e6:9d:73:1c:0b:d5",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 13,
+                "rssi": -36
+              }
+            ],
+            "Jio_2": [
+              {
+                "bssid": "9a:a3:99:e0:75:8f",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 498,
+                "rssi": -73
+              }
+            ],
+            "OpenWifiPSKBridge": [
+              {
+                "bssid": "90:3c:b3:b1:6e:36",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 258,
+                "rssi": -17
+              }
+            ],
+            "Ratelimit-PSK": [
+              {
+                "bssid": "0c:e0:fc:d7:9f:5a",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 48,
+                "rssi": -17
+              }
+            ],
+            "Sravan": [
+              {
+                "bssid": "b2:83:94:c6:f3:93",
+                "channel": 6,
+                "in_network": false,
+                "last_seen_secs_ago": 198,
+                "rssi": -19
+              }
+            ],
+            "Veeriah": [
+              {
+                "bssid": "a2:97:41:fc:8a:73",
+                "channel": 11,
+                "in_network": false,
+                "last_seen_secs_ago": 218,
+                "rssi": -86
+              }
+            ]
+          },
+          "neighbors_overflow": false,
+          "phy": "platform/soc/c000000.wifi+1",
+          "survey": [
+            {
+              "active_ms": 12.0,
+              "airtime_pct": 60.728754,
+              "busy_ms": 9.0,
+              "busy_pct": 75.0,
+              "channel": 7,
+              "long_report": {
+                "active_ms": 9.333333,
+                "airtime_pct": 47.29622,
+                "busy_ms": 5.933333,
+                "busy_pct": 63.571429,
+                "noise": -64.333333,
+                "samples": 11
+              },
+              "noise": -89.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 4581.916667,
+              "airtime_pct": 28.440139,
+              "busy_ms": 1437.083333,
+              "busy_pct": 31.36424,
+              "busy_rx_ms": 0.090909,
+              "busy_transmit_pct": 4.728654,
+              "busy_tx_ms": 236.272727,
+              "channel": 11,
+              "last_on_chan_secs_ago": 3,
+              "long_report": {
+                "active_ms": 4826.57119,
+                "airtime_pct": 27.787212,
+                "busy_ms": 1408.183882,
+                "busy_pct": 29.175658,
+                "busy_rx_ms": 0.233333,
+                "busy_transmit_pct": 4.757044,
+                "busy_tx_ms": 243.370303,
+                "noise": -99.42848,
+                "samples": 190
+              },
+              "noise": -99.083333,
+              "on_chan": true,
+              "samples": 12
+            },
+            {
+              "active_ms": 13.5,
+              "airtime_pct": 41.968983,
+              "busy_ms": 6.0,
+              "busy_pct": 44.444444,
+              "channel": 1,
+              "long_report": {
+                "active_ms": 17.083333,
+                "airtime_pct": 35.027931,
+                "busy_ms": 6.433333,
+                "busy_pct": 37.658537,
+                "noise": -85.033333,
+                "samples": 32
+              },
+              "noise": -84.5,
+              "on_chan": false,
+              "samples": 2
+            },
+            {
+              "active_ms": 13.0,
+              "airtime_pct": 35.278198,
+              "busy_ms": 2.0,
+              "busy_pct": 15.384615,
+              "channel": 8,
+              "long_report": {
+                "active_ms": 10.733333,
+                "airtime_pct": 37.328709,
+                "busy_ms": 5.533333,
+                "busy_pct": 51.552795,
+                "noise": -64.0,
+                "samples": 11
+              },
+              "noise": -88.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 21.0,
+              "airtime_pct": 44.158279,
+              "busy_ms": 9.0,
+              "busy_pct": 42.857143,
+              "channel": 6,
+              "long_report": {
+                "active_ms": 16.533333,
+                "airtime_pct": 41.253055,
+                "busy_ms": 6.416667,
+                "busy_pct": 38.810484,
+                "noise": -83.25,
+                "samples": 32
+              },
+              "noise": -70.0,
+              "on_chan": false,
+              "samples": 2
+            },
+            {
+              "active_ms": 13.0,
+              "airtime_pct": 27.898715,
+              "busy_ms": 2.0,
+              "busy_pct": 15.384615,
+              "channel": 9,
+              "long_report": {
+                "active_ms": 10.933333,
+                "airtime_pct": 23.579213,
+                "busy_ms": 3.266667,
+                "busy_pct": 29.878049,
+                "noise": -61.4,
+                "samples": 11
+              },
+              "noise": -87.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 13.0,
+              "airtime_pct": 31.764721,
+              "busy_ms": 4.0,
+              "busy_pct": 30.769231,
+              "channel": 10,
+              "long_report": {
+                "active_ms": 10.066667,
+                "airtime_pct": 21.901571,
+                "busy_ms": 3.466667,
+                "busy_pct": 34.437086,
+                "noise": -64.133333,
+                "samples": 11
+              },
+              "noise": -89.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 12.0,
+              "airtime_pct": 37.836223,
+              "busy_ms": 4.0,
+              "busy_pct": 33.333333,
+              "channel": 2,
+              "long_report": {
+                "active_ms": 11.555556,
+                "airtime_pct": 36.829397,
+                "busy_ms": 4.955556,
+                "busy_pct": 42.884615,
+                "noise": -68.422222,
+                "samples": 14
+              },
+              "noise": -88.0,
+              "on_chan": false,
+              "samples": 1
+            },
+            {
+              "active_ms": 13.0,
+              "airtime_pct": 46.091452,
+              "busy_ms": 7.0,
+              "busy_pct": 53.846154,
+              "channel": 3,
+              "long_report": {
+                "active_ms": 10.833333,
+                "airtime_pct": 45.428903,
+                "busy_ms": 6.0,
+                "busy_pct": 55.384615,
+                "noise": -69.066667,
+                "samples": 13
+              },
+              "noise": -88.0,
+              "on_chan": false,
+              "samples": 1
+            }
+          ],
+          "tx_power": 26
+        }
+      ],
+      "rrm-info": [
+        {
+          "active": true,
+          "bssid_before_steer": null,
+          "channel": 157,
+          "cur_band": "5G",
+          "last_steer": 0,
+          "mac": "1a:88:22:c3:1d:ce",
+          "op_class": 126,
+          "op_class_band": 3,
+          "pps_rx": 1,
+          "rrm": {
+            "beacon_active_measure": true,
+            "beacon_passive_measure": true,
+            "beacon_table_measure": true,
+            "link_measure": true,
+            "statistics_measure": true
+          },
+          "state": 1,
+          "stats": {
+            "downsteer": {
+              "btm": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "legacy": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "total_events": 0
+            },
+            "sticky": {
+              "btm": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "legacy": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "total_events": 0
+            },
+            "upsteer": {
+              "btm": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "legacy": {
+                "fail": 0,
+                "success": 0,
+                "total": 0
+              },
+              "total_events": 0
+            }
+          },
+          "sticky_steer_timer": 0,
+          "supported_bands": 3,
+          "wnm": false
+        }
+      ],
+      "shasta_offline_wd": {},
+      "unit": {
+        "cpu_load": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "delta_uptime": 60,
+        "load": [
+          0.0,
+          0.003906,
+          0.021485
+        ],
+        "localtime": 1774341162,
+        "memory": {
+          "buffered": 10792960,
+          "cached": 42999808,
+          "free": 716058624,
+          "total": 923205632
+        },
+        "temperature": [
+          56,
+          56
+        ],
+        "uptime": 1722
+      },
+      "version": 1
+    },
+    "uuid": 1774340317
+  }
+}

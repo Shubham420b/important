@@ -1,0 +1,53 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- JSON console appender for structured logging -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                </timestamp>
+                <pattern>
+                    <pattern>%level</pattern>
+                    <fieldName>level</fieldName>
+                </pattern>
+                <loggerName>
+                    <fieldName>logger</fieldName>
+                </loggerName>
+                <threadName>
+                    <fieldName>thread</fieldName>
+                </threadName>
+                <message>
+                    <fieldName>message</fieldName>
+                </message>
+                <arguments/>
+                <stackTrace/>
+            </providers>
+        </encoder>
+    </appender>
+
+    <!-- Application loggers -->
+    <logger name="shasta.telemetry.datapipeline" level="DEBUG"/>
+    <!-- Spark loggers: reduce noise -->
+    <logger name="org.apache.spark" level="WARN"/>
+    <logger name="org.apache.spark.sql" level="WARN"/>
+    <logger name="org.apache.spark.storage" level="ERROR"/>
+    <logger name="org.apache.hadoop" level="WARN"/>
+    <!-- Delta Lake -->
+    <logger name="io.delta" level="INFO"/>
+    <!-- Kafka -->
+    <logger name="org.apache.kafka" level="WARN"/>
+    <!-- AWS SDK -->
+    <logger name="com.amazonaws" level="ERROR"/>
+    <logger name="software.amazon.awssdk" level="ERROR"/>
+    <!-- HikariCP -->
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+    <!-- Netty -->
+    <logger name="io.netty" level="ERROR"/>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

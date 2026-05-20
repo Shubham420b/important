@@ -1,0 +1,65 @@
+name: DEV pipeline
+
+on:
+  push:
+    branches: [dev]
+jobs:
+  build: # make sure build/ci work properly
+    runs-on: [dev]
+    environment: Dev
+    steps:
+      - uses: actions/checkout@v1
+      - run: |
+          docker build -t digital-business .
+      - run: |
+          docker tag digital-business:latest 588354938798.dkr.ecr.ap-south-1.amazonaws.com/digital-business:latest
+      # - name: aws login
+      #   uses: aws-actions/configure-aws-credentials@v1
+      #   with:
+      #       aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      #       aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      #       aws-region: ap-south-1
+      - name: docker private registry login
+        run: aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 588354938798.dkr.ecr.ap-south-1.amazonaws.com
+      - name: push latest image to docker registry
+        run: docker push 588354938798.dkr.ecr.ap-south-1.amazonaws.com/digital-business:latest
+      - name: Apply deployment
+        working-directory: helm
+        run: |
+          sed -i 's|<BASE_URL>|${{ secrets.BASE_URL }}|' values.yaml
+          sed -i 's|<BUCKET>|${{ secrets.BUCKET }}|' values.yaml
+          sed -i 's|<DB_HOST>|${{ secrets.DB_HOST }}|' values.yaml
+          sed -i 's|<DB_NAME>|${{ secrets.DB_NAME }}|' values.yaml
+          sed -i 's|<DB_PASSWORD>|${{ secrets.DB_PASSWORD }}|' values.yaml
+          sed -i 's|<DB_USER>|${{ secrets.DB_USER }}|' values.yaml
+          sed -i 's|<KAFKA>|${{ secrets.KAFKA }}|' values.yaml
+          sed -i 's|<TICKET_BASEURL>|${{ secrets.TICKET_BASEURL }}|' values.yaml
+          sed -i 's|<FRESHDESK_API_KEY_TOKEN>|${{ secrets.FRESHDESK_API_KEY_TOKEN }}|' values.yaml
+          sed -i 's|<TICKET_FOLDER>|${{ secrets.TICKET_FOLDER }}|' values.yaml
+          sed -i 's|<AUDIENCE>|${{ secrets.AUDIENCE }}|' values.yaml
+          sed -i 's|<DOMAIN>|${{ secrets.DOMAIN }}|' values.yaml
+          sed -i 's|<REGION>|${{ secrets.REGION }}|' values.yaml
+          sed -i 's|<SSL_CERT>|${{ secrets.SSL_CERT }}|' values.yaml
+          sed -i 's|<NODE_ENV>|${{ secrets.NODE_ENV }}|' values.yaml
+          sed -i 's|<WEB_HOST>|${{ secrets.WEB_HOST }}|' values.yaml
+          sed -i 's|<ISSUER>|${{ secrets.ISSUER }}|' values.yaml
+          sed -i 's|<ECR_IMAGE>|${{ secrets.ECR_IMAGE }}|' values.yaml
+          sed -i 's|<SWAGGER_USER>|${{ secrets.SWAGGER_USER }}|' values.yaml
+          sed -i 's|<OM_BASE_URL>|${{ secrets.OM_BASE_URL }}|' values.yaml
+          sed -i 's|<SWAGGER_PASSWORD>|${{ secrets.SWAGGER_PASSWORD }}|' values.yaml
+          sed -i 's|<KAFKA_GROUP_ID>|${{ secrets.KAFKA_GROUP_ID }}|' values.yaml
+          sed -i 's|<TOKEN_SECRET_KEY>|${{ secrets.TOKEN_SECRET_KEY }}|' values.yaml
+          sed -i 's|<WEBHOOK_SECRET_KEY>|${{ secrets.WEBHOOK_SECRET_KEY }}|' values.yaml
+          sed -i 's|<TIP_USERID>|${{ secrets.TIP_USERID }}|' values.yaml
+          sed -i 's|<TIP_PASSWORD>|${{ secrets.TIP_PASSWORD }}|' values.yaml
+          sed -i 's|<TIPAUTH>|${{ secrets.TIPAUTH }}|' values.yaml
+          sed -i 's|<TIP_GATEWAY>|${{ secrets.TIP_GATEWAY }}|' values.yaml
+          sed -i 's|<API_GATEWAY_BASEURL>|${{ secrets.API_GATEWAY_BASEURL }}|' values.yaml
+          sed -i 's|<GIT_URL>|${{ secrets.GIT_URL }}|' values.yaml
+          sed -i 's|<GIT_TOKEN>|${{ secrets.GIT_TOKEN }}|' values.yaml
+          sed -i 's|<GIT_SECRET_KEY>|${{ secrets.GIT_SECRET_KEY }}|' values.yaml
+          sed -i 's|<FRESHDESK_URL>|${{ secrets.FRESHDESK_URL }}|' values.yaml
+          sed -i 's|<WEB_ENV>|${{ secrets.WEB_ENV}}|' values.yaml
+          sed -i 's|<MSK_CLUSTER_ARN>|${{ secrets.MSK_CLUSTER_ARN}}|' values.yaml
+          helm upgrade --install digitalbusiness-service .
+          kubectl rollout restart deployments/digitalbusiness-service

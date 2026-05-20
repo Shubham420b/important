@@ -1,0 +1,11 @@
+__pycache__/
+.vscode/
+dump/
+generated/
+node_modules
+dist/
+newrelic_agent.log
+/node_modules
+q
+.DS_Store
+

@@ -1,0 +1,69 @@
+syntax = "proto3";
+package shasta.telemetry.datapipeline;
+message InfraStatsRow {
+    int64 ts = 1;
+    int32 org_id = 2;
+    int32 venue_id = 3;
+    int32 infra_id = 4;
+    int64 boot_time = 5;
+    int32 uptime = 6;
+    double cpu_load = 7;
+    double load_1m = 8;
+    double load_5m = 9;
+    double load_15m = 10;
+    int64 mem_total = 11;
+    int64 mem_buffered = 12;
+    int64 mem_cached = 13;
+    int64 mem_free = 14;
+    double temperature = 15;
+    string last_state = 16;
+    int32 num_connects = 17;
+    bool is_connected = 18;
+    int32 num_radios = 19;
+    int32 num_interfaces = 20;
+    int32 num_ssids = 21;
+    int32 num_wireless_connected_clients = 22;
+    int32 num_wired_connected_clients = 23;
+    int64 last_connected_ts = 24;
+    int64 last_disconnected_ts = 25;
+    string mac_address = 26;
+    repeated radioStats radio_stats = 27;
+    repeated portStats port_stats = 28;
+}
+
+message radioStats {
+    int32 org_id = 1;
+    int32 venue_id = 2;
+    int32 infra_id = 3;
+    string band = 4;
+    int64 tx_bytes = 5;
+    int64 rx_bytes = 6;
+    int64 tx_dropped = 7;
+    int64 tx_error = 8;
+    int64 tx_packets = 9;
+    int64 tx_failed = 10;
+    int64 tx_retries = 11;
+    int64 rx_dropped = 12;
+    int64 rx_error = 13;
+    int64 rx_packets = 14;
+}
+
+message portStats {
+  int32 org_id = 1;
+  int32 venue_id = 2;
+  int32 infra_id = 3;
+  string port = 4;
+  int64 tx_bytes = 5;
+  int64 rx_bytes = 6;
+  int64 tx_dropped = 7;
+  int64 tx_error = 8;
+  int64 tx_packets = 9;
+  int64 rx_dropped = 12;
+  int64 rx_error = 13;
+  int64 rx_packets = 14;
+  double poe = 15;
+}
+
+message InfraStatsDf {
+    repeated InfraStatsRow rows = 1;
+}

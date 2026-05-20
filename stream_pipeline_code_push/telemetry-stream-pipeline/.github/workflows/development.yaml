@@ -1,0 +1,38 @@
+name: Build and deploy development branch
+
+on:
+  push:
+    branches:
+      - development
+  pull_request:
+    branches:
+      - development
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build:
+    uses: shasta-cloud/shared-github-actions/.github/workflows/docker-build.yml@main
+    with:
+      runner_label: self-hosted-dev-build-arm
+      dockerfile_location: Dockerfile
+      image_name: telemetry-stream-pipeline
+      image_tag: development
+      AWS_ACCOUNT_ID: ${{ vars.DUPLO_NONPROD_AWS_ACCOUNT_ID }}
+      AWS_REGION: ap-south-1
+      platform: linux/arm64
+      publish: true
+
+  restart-dev02:
+    if: github.event_name == 'push'
+    uses: shasta-cloud/shared-github-actions/.github/workflows/k8-restart-service.yaml@main
+    needs: build
+    with:
+      runner_label: self-hosted-dev02-deploy
+      duplo_host: ${{ vars.DUPLO_HOST_NONPROD }}
+      duplo_tenant: "dev02-shasta"
+      service_name: "telemetry-stream-pipeline"
+    secrets:
+      duplo_token: ${{ secrets.DUPLO_TOKEN_NONPROD }}

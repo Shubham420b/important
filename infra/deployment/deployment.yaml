@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infrastructure-service
+spec:
+  selector:
+    matchLabels:
+      app: infrastructure-service
+  replicas: 2
+  minReadySeconds: 15
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: infrastructure-service
+    spec:
+      containers:
+        - image: 588354938798.dkr.ecr.ap-south-1.amazonaws.com/infrastructure-service:latest
+          imagePullPolicy: Always
+          name: infrastructure-service
+          ports:
+            - containerPort: 5004
+          env:
+            - name: AUDIENCE
+              value: http://shastadev.com
+            - name: DOMAIN
+              value: dev-yb1jk1k5.us.auth0.com
+            - name: DB_HOST
+              value: shastadb.criwbrxdeby6.ap-south-1.rds.amazonaws.com
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: shastauser
+            - name: DB_PASSWORD
+              value: shasta123
+            - name: DB_NAME
+              value: dev_infrastructure
+            - name: KAFKA
+              value: 3.6.200.54:9093
+            - name: STAGGING
+              value: "true"
+            - name: TIP_USERID
+              value: tip@ucentral.com
+            - name: TIP_PASSWORD
+              value: Tru@12345
+            - name: TIPAUTH
+              value: https://owgw-dev.shastacloud.com:16001/api/v1/oauth2
+            - name: ORG_URL
+              value: https://dev-orgservice.shastacloud.com/api/v1
+            - name: ORG_URL
+              value: https://dev-venueservice.shastacloud.com/api/v1
+            - name: TIP_PROV
+              value: https://owgw-dev.shastacloud.com:16005/api/v1
+            - name: TIP_GATEWAY
+              value: https://owgw-dev.shastacloud.com:16002/api/v1
+            - name: KAFKA_GROUP_ID
+              value: infrastructure-group
+            - name: ENABLED_HTTPS
+              value: "true"
+            - name: BASE_URL
+              value: https://dev-infraservice.shastacloud.com/api/v1
+            - name: NODE_ENV
+              value: dev
+            - name: SQS_QUEUE_URL
+              value: https://sqs.ap-south-1.amazonaws.com/588354938798/dev-event-queue
+            - name: TIP_FIRMWARE
+              value: https://owgw-dev.shastacloud.com:16004/api/v1
+            - name: REGION
+              value: ap-south-1
+
+              #imagePullSecrets:
+              #- name: registry-credentials
+status: {}

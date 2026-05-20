@@ -1,0 +1,33 @@
+name: Duplo-DEV Deploy Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - duplo-dev
+    paths-ignore:
+      - "terraform/**"
+permissions:
+  id-token: write
+  contents: read      
+jobs:
+  build:
+    uses: shasta-cloud/shared-github-actions/.github/workflows/docker-build.yml@main
+    with:
+      runner_label: self-hosted-dev-build-arm
+      dockerfile_location: Dockerfile
+      image_name: access-service
+      AWS_ACCOUNT_ID: ${{ vars.DUPLO_NONPROD_AWS_ACCOUNT_ID }}
+      AWS_REGION: ap-south-1
+      platform: linux/arm64
+      publish: true
+  deploy-dev02:
+    needs: build
+    uses: shasta-cloud/shared-github-actions/.github/workflows/duplo-service-image-update.yml@main
+    with:
+      runner_label: self-hosted-dev02-deploy
+      service: access-service
+      image: ${{ needs.build.outputs.image }}
+      duplo_host: ${{ vars.DUPLO_HOST_NONPROD }}
+      duplo_tenant: dev02-shasta
+    secrets:
+      DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}

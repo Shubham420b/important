@@ -1,0 +1,750 @@
+{
+   "Brand": "Edgecore",
+   "sourceIdentifierKey": "device_serial",
+   "schemaDefinition": [
+      {
+         "topic": [
+            "state"
+         ],
+         "type": "kpi",
+         "schema": [
+            {
+               "entity": "device_state",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "load",
+                     "dataType": "DOUBLE PRECISION[]",
+                     "columnName": "load",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "memory",
+                     "dataType": "JSONB",
+                     "columnName": "memory",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "uptime",
+                     "dataType": "BIGINT",
+                     "columnName": "uptime",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "uptime_delta",
+                     "dataType": "BIGINT",
+                     "columnName": "uptime_delta",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "cpu_load",
+                     "dataType": "DOUBLE PRECISION[]",
+                     "columnName": "cpu_load",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_interfaces",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "tx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "tx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "rx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "association_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "association_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "association_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "association_rx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "modified_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "modified_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "modified_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "modified_rx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_rx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "name",
+                     "dataType": "TEXT",
+                     "columnName": "name",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "interface_uptime",
+                     "dataType": "BIGINT",
+                     "columnName": "interface_uptime",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_connected_clients",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData":[
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_details",
+                     "dataType": "JSONB",
+                     "columnName": "userdevice_details",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_disconnected_clients",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData":[
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_details",
+                     "dataType": "JSONB",
+                     "columnName": "userdevice_details",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_connected_clients_old",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_name",
+                     "dataType": "TEXT",
+                     "columnName": "venue_name",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv4_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv4_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv6_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv6_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac",
+                     "dataType": "TEXT",
+                     "columnName": "mac",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ports",
+                     "dataType": "TEXT[]",
+                     "columnName": "ports",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "vendor",
+                     "dataType": "TEXT",
+                     "columnName": "vendor",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "rx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "tx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "tx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rssi",
+                     "dataType": "INT",
+                     "columnName": "rssi",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "bssid",
+                     "dataType": "TEXT",
+                     "columnName": "bssid",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "station",
+                     "dataType": "TEXT",
+                     "columnName": "station",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ssid",
+                     "dataType": "TEXT",
+                     "columnName": "ssid",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "phy",
+                     "dataType": "TEXT",
+                     "columnName": "phy",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "channel",
+                     "dataType": "TEXT",
+                     "columnName": "channel",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "band",
+                     "dataType": "TEXT",
+                     "columnName": "band",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "connected_time",
+                     "dataType": "BIGINT",
+                     "columnName": "connected_time",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_rx",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_disconnected_clients_old",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv4_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv4_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv6_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv6_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac",
+                     "dataType": "TEXT",
+                     "columnName": "mac",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ports",
+                     "dataType": "TEXT[]",
+                     "columnName": "ports",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "vendor",
+                     "dataType": "TEXT",
+                     "columnName": "vendor",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rssi",
+                     "dataType": "INT",
+                     "columnName": "rssi",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "bssid",
+                     "dataType": "TEXT",
+                     "columnName": "bssid",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "station",
+                     "dataType": "TEXT",
+                     "columnName": "station",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ssid",
+                     "dataType": "TEXT",
+                     "columnName": "ssid",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "phy",
+                     "dataType": "TEXT",
+                     "columnName": "phy",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "channel",
+                     "dataType": "TEXT",
+                     "columnName": "channel",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "band",
+                     "dataType": "TEXT",
+                     "columnName": "band",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "device_realtime_clients",
+               "isHypertable": false,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "infra_id",
+                     "dataType": "TEXT",
+                     "columnName": "infra_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "network_id",
+                     "dataType": "BIGINT",
+                     "columnName": "network_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_name",
+                     "dataType": "TEXT",
+                     "columnName": "venue_name",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "userdevice_status",
+                     "dataType": "TEXT",
+                     "columnName": "userdevice_status",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv4_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv4_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ipv6_addresses",
+                     "dataType": "TEXT[]",
+                     "columnName": "ipv6_addresses",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac",
+                     "dataType": "TEXT",
+                     "columnName": "mac",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "vendor",
+                     "dataType": "TEXT",
+                     "columnName": "vendor",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rssi",
+                     "dataType": "INT",
+                     "columnName": "rssi",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ssid",
+                     "dataType": "TEXT",
+                     "columnName": "ssid",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "channel",
+                     "dataType": "TEXT",
+                     "columnName": "channel",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "band",
+                     "dataType": "TEXT",
+                     "columnName": "band",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "connected_time",
+                     "dataType": "BIGINT",
+                     "columnName": "connected_time",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "event_type",
+                     "dataType": "TEXT",
+                     "columnName": "event_type",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "network_traffic",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "timestamp",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "timestamp",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "venue_id",
+                     "dataType": "BIGINT",
+                     "columnName": "venue_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "device_serial",
+                     "dataType": "TEXT",
+                     "columnName": "device_serial",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "tx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "tx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "rx_bytes",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "rx_bytes",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "modified_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "modified_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "modified_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "modified_rx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "delta_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "delta_rx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "ssid",
+                     "dataType": "TEXT",
+                     "columnName": "ssid",
+                     "columnConstraints": ""
+                  }
+               ]
+            }
+        ]
+      }
+   ]
+}

@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  template:
+    metadata:
+      labels:
+       app: {{ .Chart.Name }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image }}:{{ .Values.tag }}"
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          ports:
+            - containerPort: 5008
+
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          env:
+            - name: AUDIENCE
+              value: {{ .Values.AUDIENCE }}
+            - name: DOMAIN
+              value: {{ .Values.DOMAIN }}
+            - name: TICKET_BASEURL
+              value: {{ .Values.TICKET_BASEURL }}
+            - name: DB_HOST
+              value: {{ .Values.DB_HOST }}
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: {{ .Values.DB_USER }}
+            - name: DB_PASSWORD
+              value: {{ .Values.DB_PASSWORD }}
+            - name: DB_NAME
+              value: {{ .Values.DB_NAME }}
+            - name: FRESHDESK_API_KEY_TOKEN
+              value: {{ .Values.FRESHDESK_API_KEY_TOKEN }}
+            - name: TICKET_FOLDER
+              value: {{ .Values.TICKET_FOLDER }}
+            - name: OM_BASE_URL
+              value: {{ .Values.OM_BASE_URL }}
+            - name: USER_PASSWORD
+              value: {{ .Values.USER_PASSWORD }}
+            - name: KAFKA
+              value: {{ .Values.KAFKA }}
+            - name: STAGGING
+              value: "true"
+            - name: REGION
+              value: {{ .Values.REGION }}
+            - name: WEB_HOST
+              value: {{ .Values.WEB_HOST }}
+            - name: BUCKET
+              value: {{ .Values.BUCKET }}
+            - name: ENABLED_HTTPS
+              value: "true"
+            - name: BASE_URL
+              value: {{ .Values.BASE_URL }}
+            - name: SWAGGER_USER
+              value: {{ .Values.SWAGGER_USER }}
+            - name: SWAGGER_PASSWORD
+              value: {{ .Values.SWAGGER_PASSWORD }}
+            - name: NODE_ENV
+              value: {{ .Values.NODE_ENV }}
+            - name: ISSUER
+              value: {{ .Values.ISSUER }}
+            - name: KAFKA_GROUP_ID
+              value: {{ .Values.KAFKA_GROUP_ID }}
+            - name: TOKEN_SECRET_KEY
+              value: {{ .Values.TOKEN_SECRET_KEY }}
+            - name: WEBHOOK_SECRET_KEY
+              value: {{ .Values.WEBHOOK_SECRET_KEY }}
+            - name: TIP_USERID
+              value: {{ .Values.TIP_USERID }}
+            - name: TIP_PASSWORD
+              value: {{ .Values.TIP_PASSWORD }}
+            - name: TIPAUTH
+              value: {{ .Values.TIPAUTH }}
+            - name: TIP_GATEWAY
+              value: {{ .Values.TIP_GATEWAY }}
+            - name: API_GATEWAY_BASEURL
+              value: {{ .Values.API_GATEWAY_BASEURL }}
+            - name: GIT_URL
+              value: {{ .Values.GIT_URL }}
+            - name: GIT_TOKEN
+              value: {{ .Values.GIT_TOKEN }}
+            - name: GIT_SECRET_KEY
+              value: {{ .Values.GIT_SECRET_KEY }}
+            - name: FRESHDESK_URL
+              value: {{ .Values.FRESHDESK_URL }}
+            - name: WEB_ENV
+              value: {{ .Values.WEB_ENV }}
+            - name: MSK_CLUSTER_ARN
+              value: {{ .Values.MSK_CLUSTER_ARN }}

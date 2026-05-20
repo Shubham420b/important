@@ -1,0 +1,15 @@
+replicas: 2
+PodAnnotations:
+  instrumentation.opentelemetry.io/inject-python: duploservices-dog01-otel/otel-instrumentation
+EnvFrom:
+  - SecretRef:
+      Name: telemetry-pipeline-service-tf
+  - SecretRef:
+      Name: telemetry-pipeline-service-external
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 150m
+  limits:
+    memory: 200Mi
+    cpu: 300m

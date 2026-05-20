@@ -1,0 +1,17 @@
+__init__
+venv/
+logs/
+*.log
+.env
+.devenv
+.stageenv
+.testenv
+.git/
+log/
+temp.py
+temp1.py
+db_scripts/
+db_scripts/*
+AWS_lambda/
+AWS_lambda/*
+testcase/*

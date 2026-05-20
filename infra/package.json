@@ -1,0 +1,104 @@
+{
+    "name": "infrastructure-service",
+    "version": "4.2.0",
+    "description": "Shasta Backend Microservice",
+    "keywords": [
+        "loopback-application",
+        "loopback"
+    ],
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "engines": {
+        "node": "14 || 16 || 17 || 18"
+    },
+    "scripts": {
+        "build": "lb-tsc",
+        "build:watch": "lb-tsc --watch",
+        "lint": "npm run eslint && npm run prettier:check",
+        "lint:fix": "npm run eslint:fix && npm run prettier:fix",
+        "prettier:cli": "lb-prettier \"**/*.ts\" \"**/*.js\"",
+        "prettier:check": "npm run prettier:cli -- -l",
+        "prettier:fix": "npm run prettier:cli -- --write",
+        "eslint": "lb-eslint --report-unused-disable-directives .",
+        "eslint:fix": "npm run eslint -- --fix",
+        "pretest": "npm run rebuild",
+        "test": "lb-mocha --allow-console-logs \"dist/__tests__\"",
+        "posttest": "npm run lint",
+        "test:dev": "lb-mocha --allow-console-logs dist/__tests__/**/*.js && npm run posttest",
+        "docker:build": "docker build -t shastacloud_infrastructure .",
+        "docker:run": "docker run -p 3000:3000 -d shastacloud_infrastructure",
+        "premigrate": "npm run build",
+        "migrate": "node ./dist/migrate",
+        "preopenapi-spec": "npm run build",
+        "openapi-spec": "node ./dist/openapi-spec",
+        "preexport-apis-spec": "npm run build",
+        "export-apis-spec": "node ./dist/export-apis-spec",
+        "prestart": "npm run rebuild",
+        "start": "node -r source-map-support/register .",
+        "clean": "lb-clean dist *.tsbuildinfo .eslintcache",
+        "rebuild": "npm run clean && npm run build",
+        "dev": "nodemon server/server.js --watch common --watch server"
+    },
+    "repository": {
+        "type": "git",
+        "url": ""
+    },
+    "license": "",
+    "files": [
+        "README.md",
+        "dist",
+        "src",
+        "!*/__tests__"
+    ],
+    "dependencies": {
+        "@aws-sdk/client-kafka": "3.716.0",
+        "@aws-sdk/client-s3": "3.717.0",
+        "@aws-sdk/client-sqs": "3.347.1",
+        "@aws-sdk/s3-request-presigner": "3.717.0",
+        "@loopback/authentication": "10.0.0",
+        "@loopback/boot": "6.0.0",
+        "@loopback/core": "5.0.0",
+        "@loopback/repository": "6.0.0",
+        "@loopback/rest": "13.0.0",
+        "@loopback/rest-explorer": "6.0.0",
+        "@loopback/service-proxy": "6.0.0",
+        "@supercharge/promise-pool": "2.4.0",
+        "@types/express-jwt": "6.0.4",
+        "aws-sdk": "2.1392.0",
+        "axios": "1.12.2",
+        "ajv": "8.12.0",
+        "dotenv": "16.1.4",
+        "excel4node": "1.8.2",
+        "express-jwt": "6.1.2",
+        "js-base64": "3.7.5",
+        "jwks-rsa": "3.0.1",
+        "kafkajs": "2.2.4",
+        "loopback-connector-postgresql": "6.0.4",
+        "lru-cache": "^11.1.0",
+        "moment": "2.29.4",
+        "moment-timezone": "0.6.0",
+        "node-abort-controller": "3.1.1",
+        "redis": "4.6.7",
+        "tslib": "2.5.3"
+    },
+    "devDependencies": {
+        "@loopback/build": "10.0.0",
+        "@loopback/eslint-config": "14.0.0",
+        "@types/node": "14.18.48",
+        "eslint": "8.40.0",
+        "nodemon": "2.0.22",
+        "source-map-support": "0.5.21",
+        "typescript": "4.9.5"
+    },
+    "nodemonConfig": {
+        "verbose": true,
+        "watch": [
+            "src/"
+        ],
+        "ignore": [
+            "dist/*"
+        ],
+        "ext": "ts",
+        "exec": "npm start"
+    }
+}

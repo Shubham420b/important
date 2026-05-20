@@ -1,0 +1,8 @@
+.git
+.gitignore
+.github
+.vscode
+.idea
+*.md
+go_test.log
+testdata/

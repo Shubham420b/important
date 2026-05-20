@@ -1,0 +1,281 @@
+{
+   "Brand": "Edgecore",
+   "sourceIdentifierKey": "mac",
+   "schemaDefinition": [
+      {
+         "topic": [],
+         "type": "kpi",
+         "schema": [
+            {
+               "entity": "userdevice_lookup",
+               "isHypertable": false,
+               "chunkInterval": "",
+               "metaData": [
+                  {
+                     "name": "ingestion_timestamp",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "ingestion_timestamp",
+                     "columnConstraints": "DEFAULT NOW()"
+                  },
+                  {
+                     "name": "org_id",
+                     "dataType": "BIGINT",
+                     "columnName": "org_id",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac",
+                     "dataType": "TEXT",
+                     "columnName": "mac",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "client_name",
+                     "dataType": "TEXT",
+                     "columnName": "client_name",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_1_d_infra",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_1_d",
+               "metaData": [
+                  {
+                    "name": "device_serial",
+                    "dataType": "TEXT",
+                    "columnName": "device_serial",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_1_d",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_1_d",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_1_d_venue",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_1_d",
+               "metaData": [
+                  {
+                    "name": "venue_id",
+                    "dataType": "INT",
+                    "columnName": "venue_id",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_1_d",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_1_d",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_1_d_org",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_1_d",
+               "metaData": [
+                  {
+                    "name": "org_id",
+                    "dataType": "INT",
+                    "columnName": "org_id",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_1_d",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_1_d",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_30_m_infra",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_30_m",
+               "metaData": [
+                  {
+                    "name": "device_serial",
+                    "dataType": "TEXT",
+                    "columnName": "device_serial",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_30_m",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_30_m",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac_list",
+                     "dataType": "TEXT[]",
+                     "columnName": "mac_list",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_30_m_venue",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_30_m",
+               "metaData": [
+                  {
+                    "name": "venue_id",
+                    "dataType": "INT",
+                    "columnName": "venue_id",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_30_m",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_30_m",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac_list",
+                     "dataType": "TEXT[]",
+                     "columnName": "mac_list",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "userdevice_count_30_m_org",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_30_m",
+               "metaData": [
+                  {
+                    "name": "org_id",
+                    "dataType": "INT",
+                    "columnName": "org_id",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_30_m",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_30_m",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "user_count",
+                     "dataType": "INT",
+                     "columnName": "user_count",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "mac_list",
+                     "dataType": "TEXT[]",
+                     "columnName": "mac_list",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "traffic_avg_30_m_ue",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_30_m",
+               "metaData": [
+                  {
+                    "name": "mac",
+                    "dataType": "TEXT",
+                    "columnName": "mac",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_30_m",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_30_m",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "avg_delta_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "avg_delta_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "avg_delta_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "avg_delta_rx",
+                     "columnConstraints": ""
+                  }
+               ]
+            },
+            {
+               "entity": "traffic_avg_1_d_ue",
+               "isHypertable": true,
+               "chunkInterval": "2 days",
+               "timeseriesColumn": "bucket_1_d",
+               "metaData": [
+                  {
+                    "name": "mac",
+                    "dataType": "TEXT",
+                    "columnName": "mac",
+                    "columnConstraints": ""
+                 },
+                  {
+                     "name": "bucket_1_d",
+                     "dataType": "TIMESTAMP",
+                     "columnName": "bucket_1_d",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "avg_delta_tx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "avg_delta_tx",
+                     "columnConstraints": ""
+                  },
+                  {
+                     "name": "avg_delta_rx",
+                     "dataType": "DOUBLE PRECISION",
+                     "columnName": "avg_delta_rx",
+                     "columnConstraints": ""
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

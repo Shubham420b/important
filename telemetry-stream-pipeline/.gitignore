@@ -1,0 +1,53 @@
+# Binaries
+bin/
+bin_old*/
+old_bin/
+/stream
+/stream-*
+*.exe
+*.test
+*.out
+
+# Vendored deps — we use the module proxy (top-level only).
+/vendor/
+
+# Go workspace (machine-local)
+go.work
+go.work.sum
+
+# Coverage
+coverage.out
+coverage.html
+*.cover
+profile.out
+
+# Profiling artifacts (pprof, trace)
+*.prof
+*.pprof
+trace.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code session artifacts (lock files, transcripts, etc.)
+.claude/
+
+# Local env — contains credentials.
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+tmp/
+.tmp/
+
+# Internal docs — local-only, not for github.
+docs/internal/

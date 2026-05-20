@@ -1,0 +1,43 @@
+syntax = "proto3";
+package shasta.telemetry.datapipeline;
+message ClientStatsRow {
+  int64 ts = 1;
+  int32 org_id = 2;
+  string mac = 3;
+  string last_state = 4;
+  int64 last_connected_ts = 5;
+  int32 last_venue_id = 6;
+  int32 last_infra_id = 7;
+  int32 last_network_id = 8;
+  string band = 9;
+  int32 rssi_min = 10;
+  int32 rssi_max = 11;
+  double rssi_avg = 12;
+  int32 ack_rssi_min = 13;
+  int32 ack_rssi_max = 14;
+  double ack_rssi_avg = 15;
+  int32 rx_phyrate_min = 16;
+  int32 rx_phyrate_max = 17;
+  double rx_phyrate_avg = 18;
+  int32 rx_chwidth_min = 19;
+  int32 rx_chwidth_max = 20;
+  int32 rx_chwidth_avg = 21;
+  int32 tx_phyrate_min = 22;
+  int32 tx_phyrate_max = 23;
+  double tx_phyrate_avg = 24;
+  int32 tx_chwidth_min = 25;
+  int32 tx_chwidth_max = 26;
+  int32 tx_chwidth_avg = 27;
+  int64 num_rx_packets = 28;
+  int64 num_rx_bytes = 29;
+  int64 num_tx_packets = 30;
+  int64 num_tx_bytes = 31;
+  int64 num_tx_failed = 32;
+  int64 num_tx_retries = 33;
+  int32 tx_duration = 34;
+  int32 rx_duration = 35;
+}
+
+message ClientStatsDf {
+  repeated ClientStatsRow rows = 1;
+}

@@ -1,0 +1,39 @@
+name: Duplo-dog01 Config Pipeline
+on:
+  # (Optional) Allows users to trigger the workflow manually from the GitHub UI
+  workflow_dispatch:
+  # Triggers the workflow on push to matching branches
+  push:
+    branches:
+      - dog01
+    paths:
+      - "terraform/**"
+env:
+  SERVICE_NAME: telemetry-pipeline-service
+  DUPLO_HOST: ${{ vars.DUPLO_HOST }}
+  DUPLO_TOKEN: ${{ secrets.DUPLO_TOKEN_NONPROD }}
+  DUPLO_TENANT: ${{ vars.DUPLO_TENANT }}
+  TF_VAR_tenant_id: ${{ vars.TENANT_ID }}
+  DEPLOYMENT: ${{ vars.DEPLOYMENT }}
+jobs:
+  config:
+    runs-on: self-hosted-dev-deploy
+    environment: dog01
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+    - name: Set up Terraform
+      uses: hashicorp/setup-terraform@v3.1.2
+      with:
+        terraform_version: '1.9.8'
+    - name: Terraform run
+      run: |
+        export TF_VAR_service_name=${{ env.SERVICE_NAME }}
+        cd terraform
+        terraform init
+        terraform workspace new ${{ env.DEPLOYMENT }}
+        terraform import duplocloud_duplo_service.default v2/subscriptions/${{ env.TF_VAR_tenant_id }}/ReplicationControllerApiV2/${{ env.SERVICE_NAME }}
+        terraform apply -auto-approve

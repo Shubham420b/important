@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: baseline.postgresql.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 001-4_1_v1.postgresql.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-4_1_v1_rename_fk_org_id_constraints.postgresql.sql
+      relativeToChangelogFile: true

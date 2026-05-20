@@ -1,0 +1,105 @@
+# ====================================================================
+# Log4j Configuration for Spark -> SLF4J -> Logback Bridge
+# ====================================================================
+# This file ensures Spark uses SLF4J (which delegates to logback.xml)
+# instead of its own log4j configuration
+# ====================================================================
+
+# Root logger: Set to ERROR to suppress ALL framework noise
+# Application logs are controlled separately below
+log4j.rootCategory=ERROR, console
+
+# Console appender: Use SLF4J bridge
+log4j.appender.console=org.apache.log4j.ConsoleAppender
+log4j.appender.console.target=System.err
+log4j.appender.console.layout=org.apache.log4j.PatternLayout
+log4j.appender.console.layout.ConversionPattern=%d{yy/MM/dd HH:mm:ss} %p %c{1}: %m%n
+
+# ====================================================================
+# Application Loggers (route to logback via SLF4J)
+# CRITICAL: Set to DEBUG to see all application logs
+# ====================================================================
+log4j.logger.shasta.telemetry.datapipeline=DEBUG
+
+# ====================================================================
+# Spark Framework Loggers (suppress all noise)
+# ====================================================================
+log4j.logger.org.apache.spark=ERROR
+log4j.logger.org.apache.spark.sql=ERROR
+log4j.logger.org.apache.spark.storage=ERROR
+log4j.logger.org.apache.spark.scheduler=ERROR
+log4j.logger.org.apache.spark.executor=ERROR
+log4j.logger.org.apache.spark.shuffle=ERROR
+log4j.logger.org.apache.spark.network=ERROR
+
+# ====================================================================
+# Hadoop Loggers (suppress noise)
+# ====================================================================
+log4j.logger.org.apache.hadoop=ERROR
+log4j.logger.org.apache.hadoop.hdfs=ERROR
+log4j.logger.org.apache.hadoop.mapreduce=ERROR
+
+# ====================================================================
+# Delta Lake Loggers (keep important write/read logs)
+# ====================================================================
+log4j.logger.io.delta=WARN
+log4j.logger.io.delta.sql=ERROR
+log4j.logger.io.delta.storage=ERROR
+
+# ====================================================================
+# Kafka Loggers (suppress noise)
+# ====================================================================
+log4j.logger.org.apache.kafka=ERROR
+log4j.logger.kafka=ERROR
+
+# ====================================================================
+# AWS SDK Loggers
+# ====================================================================
+log4j.logger.com.amazonaws=ERROR
+log4j.logger.software.amazon.awssdk=ERROR
+
+# ====================================================================
+# Database / Connection Pool Loggers
+# ====================================================================
+log4j.logger.com.zaxxer.hikari=WARN
+
+# ====================================================================
+# Netty Loggers
+# ====================================================================
+log4j.logger.io.netty=ERROR
+
+# ====================================================================
+# OpenSearch Loggers
+# ====================================================================
+log4j.logger.org.opensearch=WARN
+
+# ====================================================================
+# Settings for other libraries
+# ====================================================================
+log4j.logger.org.apache.parquet=ERROR
+log4j.logger.org.apache.parquet.hadoop=ERROR
+log4j.logger.parquet.hadoop=ERROR
+
+# Jetty (Spark UI)
+log4j.logger.org.sparkproject.jetty=WARN
+log4j.logger.org.sparkproject.jetty.util.component=ERROR
+
+# Hive
+log4j.logger.org.apache.hadoop.hive=WARN
+log4j.logger.hive.ql.exec=ERROR
+
+# Thrift
+log4j.logger.org.apache.thrift=ERROR
+
+# Zookeeper
+log4j.logger.org.apache.zookeeper=ERROR
+
+# ====================================================================
+# NOTES
+# ====================================================================
+# 1. This file sets up Spark's log4j to use basic console output
+# 2. Your application logs (shasta.telemetry.*) will still use 
+#    logback.xml for structured JSON logging
+# 3. Spark framework logs go to console with simple formatting
+# 4. This prevents Spark from overriding your logback configuration
+# ====================================================================

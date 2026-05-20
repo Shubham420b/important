@@ -1,0 +1,17 @@
+replicas: 4
+PodAnnotations:
+  instrumentation.opentelemetry.io/inject-python: duploservices-otel-dev01/otel-instrumentation
+PodLabels:
+  skip_instrument: beyla
+EnvFrom:
+  - SecretRef:
+      Name: telemetry-pipeline-service-tf
+  - SecretRef:
+      Name: telemetry-pipeline-service-external
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 80m
+  limits:
+    memory: 200Mi
+    cpu: 150m

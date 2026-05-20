@@ -1,0 +1,38 @@
+{
+    "upstream": {
+        "Ethernet0": [
+            {
+                "system_name": "",
+                "system_description": "",
+                "chassis_id": "",
+                "management_ips": [""],
+                "port_id_description": ""
+            },
+            {
+                "system_name": "",
+                "system_description": "",
+                "chassis_id": "",
+                "management_ips": [""],
+                "port_id_description": ""
+            }
+        ]
+    },
+    "downstream": {
+        "Ethernet1": [
+            {
+                "system_name": "",
+                "system_description": "",
+                "chassis_id": "",
+                "management_ips": [""],
+                "port_id_description": ""
+            },
+            {
+                "system_name": "",
+                "system_description": "",
+                "chassis_id": "",
+                "management_ips": [""],
+                "port_id_description": ""
+            }
+        ]
+    }
+}

@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: network-service
+spec:
+  selector:
+    matchLabels:
+      app: network-service
+  replicas: 2
+  minReadySeconds: 15
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: network-service
+    spec:
+      containers:
+        - image: 588354938798.dkr.ecr.ap-south-1.amazonaws.com/network-service:latest
+          imagePullPolicy: Always
+          name: network-service
+          ports:
+            - containerPort: 5005
+          env:
+            - name: AUDIENCE
+              value: http://shastadev.com
+            - name: DOMAIN
+              value: dev-yb1jk1k5.us.auth0.com
+            - name: DB_HOST
+              value: shastadb.criwbrxdeby6.ap-south-1.rds.amazonaws.com
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: shastauser
+            - name: DB_PASSWORD
+              value: shasta123
+            - name: DB_NAME
+              value: dev_network
+            - name: KAFKA
+              value: 3.6.200.54:9093
+            - name: STAGGING
+              value: "true"
+            - name: TIP_USERID
+              value: tip@ucentral.com
+            - name: TIP_PASSWORD
+              value: Tru@12345
+            - name: TIP_AUTH_URL
+              value: https://owgw-dev.shastacloud.com:16001/api/v1/oauth2
+            - name: REGION
+              value: ap-south-1
+            - name: ENABLED_HTTPS
+              value: "true"
+            - name: BASE_URL
+              value: https://dev-networkservice.shastacloud.com/api/v1
+            - name: NEW_RELIC_LICENSE_KEY
+              value: 98616f2cf38e9213f24e0164342b8c647498NRAL
+            - name: NEW_RELIC_APP_NAME
+              value: network-Service
+            - name: SQS_QUEUE_URL
+              value: https://sqs.ap-south-1.amazonaws.com/588354938798/dev-event-queue
+            - name: TIP_GATEWAY_URL_URL
+              value: https://owgw-dev.shastacloud.com:16002/api/v1
+            - name: NODE_ENV
+              value: dev
+            - name: ORG_URL
+              value: https://dev-orgservice.shastacloud.com/api/v1
+            - name: TIP_PROV_URL
+              value: https://owgw-dev.shastacloud.com:16005/api/v1
+            - name: TIP_GATEWAY_URL
+              value: https://owgw-dev.shastacloud.com:16002/api/v1
+            - name: KAFKA_GROUP_ID
+              value: network-group
+            - name: TIP_FIRMWARE
+              value: https://owgw-dev.shastacloud.com:16004/api/v1
+            - name: ISSUER
+              value: login.dev.shastacloud.com
+status: {}

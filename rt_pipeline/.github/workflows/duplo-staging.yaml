@@ -1,0 +1,57 @@
+name: Build-And-Deploy-Stage
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - "duplo-staging"
+
+env:
+  duplo_host: https://duploportal.shastacloud.com
+  duplo_token: "${{ secrets.DUPLO_TOKEN_STG }}"
+  IMAGE_NAME: telemetry-pipeline-service
+  TENANT_NAME: stg-shasta
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    environment: stagging
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v1
+    - name: Get AWS credentials
+      uses: duplocloud/ghactions-aws-jit@master
+      with:
+        tenant: default
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v1
+
+    - name: Docker Build and Push
+      uses: docker/build-push-action@v2
+      with:
+        context: .
+        push: true
+        file: ./Dockerfile
+        build-args: |
+          BASE_IMAGE=654654415100.dkr.ecr.us-west-2.amazonaws.com/python:3.8
+        tags: |
+          ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+    outputs:
+      image: "${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+  deploy:
+    needs:
+    - build
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: Deploy to DuploCloud
+      uses: duplocloud/ghactions-service-update@master
+      with:
+        tenant: "${{ env.TENANT_NAME }}"
+        services: |-
+          [
+            { "Name": "telemetry-pipeline-service", "Image": "${{ needs.build.outputs.image }}" }
+          ]
